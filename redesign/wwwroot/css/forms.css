@@ -1,0 +1,434 @@
+/*
+ * Share Register System - Progressive Form Styles
+ * Multi-step form wizard with smooth transitions
+ */
+
+/* ═══════════════════════════════════════════════════════════════
+   FORM WIZARD CONTAINER
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-wizard {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-wizard-header {
+    margin-bottom: var(--space-8);
+}
+
+.form-wizard-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.form-wizard-subtitle {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROGRESS STEPS INDICATOR
+   ═══════════════════════════════════════════════════════════════ */
+
+.steps-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-8);
+    position: relative;
+}
+
+.steps-indicator::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: var(--color-gray-200);
+    z-index: 0;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    border: 2px solid var(--color-gray-300);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-secondary);
+    transition: all var(--transition-normal);
+}
+
+.step-item.active .step-number {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 0 0 4px var(--color-primary-100);
+}
+
+.step-item.completed .step-number {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.step-item.completed .step-number::after {
+    content: '✓';
+}
+
+.step-label {
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    text-align: center;
+    max-width: 100px;
+}
+
+.step-item.active .step-label,
+.step-item.completed .step-label {
+    color: var(--color-primary);
+    font-weight: var(--font-medium);
+}
+
+/* Progress line between steps */
+.step-connector {
+    position: absolute;
+    top: 20px;
+    left: calc(50% + 20px);
+    width: calc(100% - 40px);
+    height: 2px;
+    background: var(--color-gray-200);
+}
+
+.step-item.completed .step-connector {
+    background: var(--color-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FORM STEPS CONTAINER
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-steps-container {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+}
+
+.form-step {
+    display: none;
+    opacity: 0;
+}
+
+.form-step.active {
+    display: block;
+    opacity: 1;
+}
+
+.form-step-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.form-step-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-5);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FORM GRID LAYOUTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-row {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-1);
+}
+
+.form-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.form-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 640px) {
+
+    .form-row-2,
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FORM NAVIGATION BUTTONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-light);
+}
+
+.form-navigation-left {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.form-navigation-right {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.btn-prev {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.btn-prev::before {
+    content: '←';
+}
+
+.btn-next {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.btn-next::after {
+    content: '→';
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REVIEW STEP
+   Summary of all entered data before submission
+   ═══════════════════════════════════════════════════════════════ */
+
+.review-section {
+    background: var(--color-gray-50);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    margin-bottom: var(--space-4);
+}
+
+.review-section-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-primary);
+    margin-bottom: var(--space-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.review-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.review-label {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.review-value {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: var(--font-medium);
+}
+
+.review-value.empty {
+    color: var(--text-tertiary);
+    font-style: italic;
+}
+
+.review-edit-btn {
+    font-size: var(--text-xs);
+    color: var(--color-primary);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.review-edit-btn:hover {
+    color: var(--color-primary-dark);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INLINE FORM VALIDATION
+   ═══════════════════════════════════════════════════════════════ */
+
+.validation-message {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    margin-top: var(--space-1);
+}
+
+.validation-message.error {
+    color: var(--color-error);
+}
+
+.validation-message.success {
+    color: var(--color-success);
+}
+
+.validation-message::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background-size: contain;
+}
+
+.validation-message.error::before {
+    content: '✕';
+}
+
+.validation-message.success::before {
+    content: '✓';
+}
+
+/* Field with validation state */
+.form-group.has-error .form-input {
+    border-color: var(--color-error);
+}
+
+.form-group.has-success .form-input {
+    border-color: var(--color-success);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SHAREHOLDER TYPE SPECIFIC STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+.shareholder-type-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.type-option {
+    position: relative;
+    padding: var(--space-5);
+    background: var(--bg-primary);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-align: center;
+}
+
+.type-option:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.type-option.selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-50);
+}
+
+.type-option-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary-100);
+    color: var(--color-primary);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xl);
+}
+
+.type-option-title {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.type-option-description {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+.type-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Disabled fields indicator */
+.field-disabled-notice {
+    font-size: var(--text-xs);
+    color: var(--text-tertiary);
+    font-style: italic;
+    padding: var(--space-2);
+    background: var(--color-gray-100);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FORM COMPACT MODE
+   For smaller modals or side panels
+   ═══════════════════════════════════════════════════════════════ */
+
+.form-compact .form-group {
+    margin-bottom: var(--space-3);
+}
+
+.form-compact .form-label {
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-1);
+}
+
+.form-compact .form-input {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+}
+
+.form-compact .form-navigation {
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+}
