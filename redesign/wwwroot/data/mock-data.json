@@ -1,0 +1,253 @@
+{
+  "shareholders": [
+    {
+      "id": 1,
+      "type": "Corporate",
+      "name": "Acme Corporation Ltd",
+      "tradingName": "Acme Corp",
+      "businessRegNumber": "CS123456789",
+      "dateOfIncorporation": "2015-03-15",
+      "ownershipType": "Limited Liability",
+      "email": "acme@corp.com",
+      "phone": "+233 30 250 1234",
+      "registeredAddress": "No. 45 Liberation Road, Accra",
+      "digitalAddress": "GA-123-4567",
+      "locationId": 1,
+      "totalShares": 245000,
+      "ownershipPercent": 10.2,
+      "status": "Active",
+      "createdAt": "2020-01-12",
+      "representative": {
+        "firstName": "John",
+        "lastName": "Mensah",
+        "position": "Managing Director",
+        "phone": "+233 24 555 1234",
+        "email": "john.mensah@acmecorp.com"
+      }
+    },
+    {
+      "id": 2,
+      "type": "Individual",
+      "firstName": "Kwame",
+      "middleName": "Kofi",
+      "lastName": "Asante",
+      "fullName": "Kwame Kofi Asante",
+      "dateOfBirth": "1985-07-22",
+      "genderId": 1,
+      "nationalityId": 1,
+      "idCardTypeId": 1,
+      "idCardNumber": "GHA-123456789-0",
+      "tin": "C0012345678",
+      "phone": "+233 24 123 4567",
+      "email": "kwame.asante@email.com",
+      "postalAddress": "P.O. Box 123, Accra",
+      "residentialAddress": "15 Independence Avenue, East Legon",
+      "digitalAddress": "GL-123-4567",
+      "locationId": 1,
+      "profession": "Business Consultant",
+      "totalShares": 182500,
+      "ownershipPercent": 7.6,
+      "status": "Active",
+      "createdAt": "2019-03-05",
+      "nextOfKin": {
+        "firstName": "Ama",
+        "lastName": "Asante",
+        "relationship": "spouse",
+        "phone": "+233 24 987 6543",
+        "address": "15 Independence Avenue, East Legon"
+      }
+    },
+    {
+      "id": 3,
+      "type": "Corporate",
+      "name": "Ghana Holdings PLC",
+      "tradingName": "GH Holdings",
+      "businessRegNumber": "CS987654321",
+      "dateOfIncorporation": "2010-06-20",
+      "ownershipType": "Public Company",
+      "email": "info@ghholdings.com",
+      "phone": "+233 30 277 5000",
+      "registeredAddress": "Ghana Stock Exchange Building, Accra",
+      "digitalAddress": "GA-456-7890",
+      "locationId": 1,
+      "totalShares": 156800,
+      "ownershipPercent": 6.5,
+      "status": "Active",
+      "createdAt": "2018-06-22",
+      "representative": {
+        "firstName": "Abena",
+        "lastName": "Owusu",
+        "position": "CEO",
+        "phone": "+233 24 777 8888",
+        "email": "abena.owusu@ghholdings.com"
+      }
+    },
+    {
+      "id": 4,
+      "type": "Individual",
+      "firstName": "Ama",
+      "lastName": "Mensah",
+      "fullName": "Ama Mensah",
+      "dateOfBirth": "1990-11-08",
+      "genderId": 2,
+      "nationalityId": 1,
+      "idCardTypeId": 1,
+      "idCardNumber": "GHA-987654321-0",
+      "tin": "C0098765432",
+      "phone": "+233 20 987 6543",
+      "email": "ama.mensah@email.com",
+      "postalAddress": "P.O. Box 456, Kumasi",
+      "residentialAddress": "25 Hospital Road, Kumasi",
+      "digitalAddress": "AK-789-1234",
+      "locationId": 2,
+      "profession": "Medical Doctor",
+      "totalShares": 124200,
+      "ownershipPercent": 5.2,
+      "status": "Active",
+      "createdAt": "2021-09-14",
+      "nextOfKin": {
+        "firstName": "Kofi",
+        "lastName": "Mensah",
+        "relationship": "sibling",
+        "phone": "+233 24 111 2222",
+        "address": "30 Main Street, Kumasi"
+      }
+    },
+    {
+      "id": 5,
+      "type": "Corporate",
+      "name": "Prime Trust Investment",
+      "businessRegNumber": "CS456789123",
+      "dateOfIncorporation": "2018-02-08",
+      "ownershipType": "Limited Liability",
+      "email": "contact@primetrust.gh",
+      "phone": "+233 30 223 4567",
+      "registeredAddress": "45 Ring Road Central, Accra",
+      "locationId": 1,
+      "totalShares": 98450,
+      "ownershipPercent": 4.1,
+      "status": "Inactive",
+      "createdAt": "2022-02-08"
+    }
+  ],
+  "banks": [
+    {
+      "id": 1,
+      "name": "Community Bank Ltd",
+      "code": "CBL",
+      "totalShares": 3000000,
+      "issuedShares": 2420000,
+      "remainingShares": 580000,
+      "sharePrice": 1.00
+    }
+  ],
+  "branches": [
+    { "id": 1, "bankId": 1, "name": "Head Office", "location": "Accra" },
+    { "id": 2, "bankId": 1, "name": "Accra Mall Branch", "location": "Accra" },
+    { "id": 3, "bankId": 1, "name": "Kumasi Branch", "location": "Kumasi" },
+    { "id": 4, "bankId": 1, "name": "Takoradi Branch", "location": "Western" }
+  ],
+  "locations": [
+    { "id": 1, "name": "Greater Accra" },
+    { "id": 2, "name": "Ashanti" },
+    { "id": 3, "name": "Central" },
+    { "id": 4, "name": "Western" },
+    { "id": 5, "name": "Eastern" },
+    { "id": 6, "name": "Northern" },
+    { "id": 7, "name": "Volta" },
+    { "id": 8, "name": "Upper East" },
+    { "id": 9, "name": "Upper West" },
+    { "id": 10, "name": "Bono" }
+  ],
+  "genders": [
+    { "id": 1, "name": "Male" },
+    { "id": 2, "name": "Female" }
+  ],
+  "nationalities": [
+    { "id": 1, "name": "Ghanaian" },
+    { "id": 2, "name": "Nigerian" },
+    { "id": 3, "name": "British" },
+    { "id": 4, "name": "American" },
+    { "id": 5, "name": "South African" }
+  ],
+  "idCardTypes": [
+    { "id": 1, "name": "Ghana Card" },
+    { "id": 2, "name": "Passport" },
+    { "id": 3, "name": "Voter's ID" },
+    { "id": 4, "name": "Driver's License" },
+    { "id": 5, "name": "NHIS Card" }
+  ],
+  "ownershipTypes": [
+    { "id": 1, "name": "Limited Liability" },
+    { "id": 2, "name": "Sole Proprietorship" },
+    { "id": 3, "name": "Partnership" },
+    { "id": 4, "name": "Public Company" },
+    { "id": 5, "name": "NGO" }
+  ],
+  "recentTransactions": [
+    {
+      "id": "TXN-2024-00156",
+      "type": "issue",
+      "shareholderId": 2,
+      "shareholderName": "Kwame Asante",
+      "shares": 5000,
+      "date": "2024-12-18T08:30:00",
+      "status": "completed"
+    },
+    {
+      "id": "TRF-2024-00089",
+      "type": "transfer",
+      "fromShareholderId": 4,
+      "toShareholderId": 2,
+      "fromName": "Ama Mensah",
+      "toName": "Kofi Appiah",
+      "shares": 2500,
+      "date": "2024-12-18T08:15:00",
+      "status": "completed"
+    },
+    {
+      "id": "TXN-2024-00155",
+      "type": "issue",
+      "shareholderId": 3,
+      "shareholderName": "Ghana Holdings PLC",
+      "shares": 12000,
+      "date": "2024-12-18T07:00:00",
+      "status": "completed"
+    }
+  ],
+  "dashboardStats": {
+    "totalShareholders": 1247,
+    "totalSharesIssued": 2420000,
+    "remainingBankShares": 580000,
+    "transactionsToday": 156,
+    "monthlyActivityData": {
+      "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "issued": [45000, 52000, 38000, 64000, 48000, 72000, 55000, 81000, 69000, 74000, 82000, 95000],
+      "transferred": [28000, 35000, 42000, 31000, 39000, 45000, 38000, 52000, 48000, 55000, 61000, 58000]
+    },
+    "shareDistribution": {
+      "corporate": 45,
+      "individual": 35,
+      "institutional": 20
+    }
+  },
+  "users": [
+    {
+      "id": 1,
+      "staffId": "TLR001",
+      "username": "john.doe",
+      "name": "John Doe",
+      "role": "Teller",
+      "email": "john.doe@bank.com",
+      "branchId": 1
+    },
+    {
+      "id": 2,
+      "staffId": "ADM001",
+      "username": "admin",
+      "name": "System Admin",
+      "role": "Super Admin",
+      "email": "admin@bank.com"
+    }
+  ]
+}

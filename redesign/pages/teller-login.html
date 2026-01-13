@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Teller Login - Share Register System">
+    <title>Teller Login - Share Register System</title>
+    <link rel="stylesheet" href="../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../wwwroot/css/login.css">
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="login-container">
+            <div class="login-card">
+                <h1 class="login-title">Teller Portal</h1>
+                <p class="login-subtitle">Sign in to access your teller dashboard</p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="staffId">Staff ID</label>
+                        <input type="text" id="staffId" name="staffId" class="form-input"
+                            placeholder="Enter your staff ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-input"
+                            placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-5">
+                        <label class="form-check">
+                            <input type="checkbox" name="remember" class="form-check-input">
+                            <span class="form-check-label">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full" id="loginBtn">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../wwwroot/js/utils/helpers.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('loginBtn');
+            btn.innerHTML = 'Signing in...';
+            btn.disabled = true;
+
+            // Razor: This would post to PageModel for authentication
+            await new Promise(r => setTimeout(r, 1500));
+
+            // Redirect to dashboard
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+
+</html>
