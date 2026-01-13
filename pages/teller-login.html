@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Teller Login - Share Register System">
+    <title>Teller Login - Share Register System</title>
+    <link rel="stylesheet" href="../wwwroot/css/main.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            background: linear-gradient(135deg, var(--color-bg-main) 0%, var(--color-bg-alt) 100%);
+            overflow: hidden;
+        }
+
+        .login-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-8);
+            position: relative;
+        }
+
+        .login-right {
+            flex: 1;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #06a000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-right::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse-bg 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-logo {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--color-primary), #06a000);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            margin: 0 auto var(--space-5);
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-6);
+        }
+
+        .login-badge {
+            display: inline-flex;
+            padding: 4px 12px;
+            background: var(--color-primary-light);
+            color: var(--color-white);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            margin: 0 auto var(--space-4);
+            text-transform: uppercase;
+        }
+
+        .login-promo {
+            color: white;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+            max-width: 400px;
+        }
+
+        .login-promo h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        .login-promo p {
+            opacity: 0.9;
+            line-height: 1.6;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-list {
+            margin-top: var(--space-6);
+            text-align: left;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+            animation: fadeIn 0.8s ease-out both;
+        }
+
+        .feature-item:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .feature-item:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .feature-item:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 900px) {
+            .login-right {
+                display: none;
+            }
+
+            .login-left {
+                flex: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-page page-transition-enter">
+        <div class="login-left">
+            <div class="login-card">
+                <div class="login-logo">SR</div>
+                <div class="text-center">
+                    <span class="login-badge">Teller Portal</span>
+                </div>
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-subtitle">Sign in to access your teller dashboard</p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="staffId">Staff ID</label>
+                        <input type="text" id="staffId" name="staffId" class="form-input"
+                            placeholder="Enter your staff ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-input"
+                            placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-5">
+                        <label class="form-check">
+                            <input type="checkbox" name="remember" class="form-check-input">
+                            <span class="form-check-label">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-brand">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full" id="loginBtn">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="divider my-5"></div>
+
+                <p class="text-center text-sm text-secondary">
+                    Need help? Contact <a href="#" class="text-brand">IT Support</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-promo">
+                <h2>Share Register System</h2>
+                <p>Manage shareholders, issue certificates, and process share transfers with ease.</p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <span>Register new shareholders quickly</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <span>Issue and transfer shares securely</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <span>Generate reports and certificates</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../wwwroot/js/utils/helpers.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('loginBtn');
+            btn.innerHTML = '<span class="spinner spinner-sm"></span> Signing in...';
+            btn.disabled = true;
+
+            // Razor: This would post to PageModel for authentication
+            await new Promise(r => setTimeout(r, 1500));
+
+            // Redirect to dashboard
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+
+</html>

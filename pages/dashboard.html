@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Share Register System - Dashboard">
+    <title>Dashboard - Share Register System</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../wwwroot/css/user-dropdown.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SR</div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle">Banking System</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard.html" class="nav-item active">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" />
+                                <rect x="14" y="14" width="7" height="7" rx="1" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Shareholders</div>
+                    <a href="shareholders/create-individual.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="8.5" cy="7" r="4" />
+                                <line x1="20" y1="8" x2="20" y2="14" />
+                                <line x1="23" y1="11" x2="17" y2="11" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">New Individual</span>
+                    </a>
+                    <a href="shareholders/create-corporate.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">New Corporate</span>
+                    </a>
+                    <a href="shareholders/list.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">All Shareholders</span>
+                        <span class="nav-item-badge">1,247</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Share Operations</div>
+                    <a href="shares/issue.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">Issue Shares</span>
+                    </a>
+                    <a href="shares/transfer.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">Transfer Shares</span>
+                    </a>
+                    <a href="shares/dividends.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">Dividends</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Support</div>
+                    <a href="help.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">Help & Support</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Account</div>
+                    <a href="settings.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="3" />
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">Settings</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">John Doe</div>
+                        <div class="sidebar-user-role">Teller</div>
+                    </div>
+                    <svg class="sidebar-user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                    <!-- User Dropdown Menu -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">John Doe</div>
+                            <div class="user-dropdown-email">john.doe@communitybank.gh</div>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="settings.html" class="user-dropdown-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                                My Profile
+                            </a>
+                            <a href="settings.html" class="user-dropdown-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path
+                                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4" />
+                                </svg>
+                                Settings
+                            </a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="teller-login.html" class="user-dropdown-item logout">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>
+                                Log Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </button>
+        </aside>
+
+        <!-- Mobile Overlay -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn" aria-label="Open menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg>
+                    </button>
+                    <h1 class="header-title">Dashboard</h1>
+                </div>
+
+                <div class="header-right">
+                    <div class="header-search">
+                        <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="M21 21l-4.35-4.35" />
+                        </svg>
+                        <input type="text" class="header-search-input"
+                            placeholder="Search shareholders, transactions...">
+                    </div>
+
+                    <button class="header-notification" aria-label="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <span class="notification-badge"></span>
+                    </button>
+
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                            <line x1="12" y1="1" x2="12" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="23" />
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                            <line x1="1" y1="12" x2="3" y2="12" />
+                            <line x1="21" y1="12" x2="23" y2="12" />
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content page-transition-enter" id="main-content">
+                <!-- Page Header -->
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">Welcome back, John!</h2>
+                        <p class="content-subtitle">Here's what's happening with your share register today.</p>
+                    </div>
+                    <div class="content-actions">
+                        <a href="shareholders/lookup.html" class="btn btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg>
+                            Add Shareholder
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <!-- Total Shareholders -->
+                    <div class="stat-card card-hover shine-effect card-shine">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="stat-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                            <span class="stat-card-trend up">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                </svg>
+                                +12%
+                            </span>
+                        </div>
+                        <div class="stat-card-value">1,247</div>
+                        <div class="stat-card-label">Total Shareholders</div>
+                    </div>
+
+                    <!-- Total Shares Issued -->
+                    <div class="stat-card card-hover shine-effect card-shine">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="stat-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                </svg>
+                            </div>
+                            <span class="stat-card-trend up">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                </svg>
+                                +8.5%
+                            </span>
+                        </div>
+                        <div class="stat-card-value">2.4M</div>
+                        <div class="stat-card-label">Total Shares Issued</div>
+                    </div>
+
+                    <!-- Remaining Bank Shares -->
+                    <div class="stat-card card-hover shine-effect card-shine">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="stat-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23" />
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
+                            </div>
+                            <span class="stat-card-trend down"
+                                style="background: var(--color-warning-light); color: #E65100;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                                </svg>
+                                -3.2%
+                            </span>
+                        </div>
+                        <div class="stat-card-value">580K</div>
+                        <div class="stat-card-label">Remaining Bank Shares</div>
+                    </div>
+
+                    <!-- Transactions Today -->
+                    <div class="stat-card card-hover shine-effect card-shine">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="stat-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                            </div>
+                            <span class="stat-card-trend up">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                </svg>
+                                +24
+                            </span>
+                        </div>
+                        <div class="stat-card-value">156</div>
+                        <div class="stat-card-label">Transactions Today</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <a href="shareholders/create-individual.html" class="quick-action-btn">
+                        <div class="quick-action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="8.5" cy="7" r="4" />
+                                <line x1="20" y1="8" x2="20" y2="14" />
+                                <line x1="23" y1="11" x2="17" y2="11" />
+                            </svg>
+                        </div>
+                        <span class="quick-action-label">Add New Shareholder</span>
+                    </a>
+
+                    <a href="shares/issue.html" class="quick-action-btn">
+                        <div class="quick-action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                <circle cx="12" cy="14" r="3" />
+                            </svg>
+                        </div>
+                        <span class="quick-action-label">Issue Shares</span>
+                    </a>
+
+                    <a href="shares/transfer.html" class="quick-action-btn">
+                        <div class="quick-action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                            </svg>
+                        </div>
+                        <span class="quick-action-label">Transfer Shares</span>
+                    </a>
+
+                    <a href="shareholders/list.html" class="quick-action-btn">
+                        <div class="quick-action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg>
+                        </div>
+                        <span class="quick-action-label">Search Records</span>
+                    </a>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="dashboard-grid">
+                    <!-- Share Distribution Chart -->
+                    <div class="grid-col-8">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Share Distribution Over Time</h3>
+                                <div class="chart-actions">
+                                    <button class="btn btn-ghost btn-sm">This Year</button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="distributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shareholder Types -->
+                    <div class="grid-col-4">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 class="chart-title">Shareholder Types</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="typesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="grid-col-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Activity</h3>
+                                <a href="#" class="btn btn-ghost btn-sm">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <ul class="activity-list">
+                                    <li class="activity-item">
+                                        <div class="activity-icon success">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <polyline points="20 6 9 17 4 12" />
+                                            </svg>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">New shares issued</div>
+                                            <div class="activity-description">5,000 shares to Kofi Asante</div>
+                                        </div>
+                                        <div class="activity-time">2 min ago</div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon success">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                                <circle cx="8.5" cy="7" r="4" />
+                                            </svg>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">New shareholder registered</div>
+                                            <div class="activity-description">Ama Boateng - Individual</div>
+                                        </div>
+                                        <div class="activity-time">15 min ago</div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <div class="activity-icon warning">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                                            </svg>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Share transfer completed</div>
+                                            <div class="activity-description">2,500 shares transferred</div>
+                                        </div>
+                                        <div class="activity-time">1 hour ago</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Shareholders -->
+                    <div class="grid-col-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Top Shareholders</h3>
+                                <a href="shareholders/list.html" class="btn btn-ghost btn-sm">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <ul class="shareholders-list">
+                                    <li class="shareholder-item">
+                                        <div class="shareholder-rank top-3">1</div>
+                                        <div class="shareholder-info">
+                                            <div class="shareholder-name">Ghana Investment Holdings</div>
+                                            <div class="shareholder-type">Corporate</div>
+                                        </div>
+                                        <div class="shareholder-shares">
+                                            <div class="shareholder-shares-value">250,000</div>
+                                            <div class="shareholder-shares-percent">10.4%</div>
+                                        </div>
+                                    </li>
+                                    <li class="shareholder-item">
+                                        <div class="shareholder-rank top-3">2</div>
+                                        <div class="shareholder-info">
+                                            <div class="shareholder-name">Kwame Mensah</div>
+                                            <div class="shareholder-type">Individual</div>
+                                        </div>
+                                        <div class="shareholder-shares">
+                                            <div class="shareholder-shares-value">185,000</div>
+                                            <div class="shareholder-shares-percent">7.7%</div>
+                                        </div>
+                                    </li>
+                                    <li class="shareholder-item">
+                                        <div class="shareholder-rank top-3">3</div>
+                                        <div class="shareholder-info">
+                                            <div class="shareholder-name">Coastal Finance Ltd</div>
+                                            <div class="shareholder-type">Corporate</div>
+                                        </div>
+                                        <div class="shareholder-shares">
+                                            <div class="shareholder-shares-value">150,000</div>
+                                            <div class="shareholder-shares-percent">6.3%</div>
+                                        </div>
+                                    </li>
+                                    <li class="shareholder-item">
+                                        <div class="shareholder-rank">4</div>
+                                        <div class="shareholder-info">
+                                            <div class="shareholder-name">Abena Osei</div>
+                                            <div class="shareholder-type">Individual</div>
+                                        </div>
+                                        <div class="shareholder-shares">
+                                            <div class="shareholder-shares-value">120,000</div>
+                                            <div class="shareholder-shares-percent">5.0%</div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../wwwroot/js/utils/helpers.js"></script>
+    <script>
+        // User Dropdown Toggle
+        const sidebarUser = document.getElementById('sidebarUser');
+        const userDropdown = document.getElementById('userDropdown');
+
+        sidebarUser.addEventListener('click', function (e) {
+            e.stopPropagation();
+            this.classList.toggle('open');
+            userDropdown.classList.toggle('open');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (e) {
+            if (!sidebarUser.contains(e.target)) {
+                sidebarUser.classList.remove('open');
+                userDropdown.classList.remove('open');
+            }
+        });
+
+        // Theme Toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            Helpers.theme.toggle();
+        });
+
+        // Mobile Menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('mobileOverlay').classList.add('visible');
+        });
+
+        document.getElementById('mobileOverlay').addEventListener('click', function () {
+            document.getElementById('sidebar').classList.remove('open');
+            this.classList.remove('visible');
+        });
+
+        // Sidebar Toggle
+        document.getElementById('sidebarToggle').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        });
+
+        // Charts
+        document.addEventListener('DOMContentLoaded', function () {
+            // Distribution Chart
+            const distCtx = document.getElementById('distributionChart');
+            if (distCtx) {
+                new Chart(distCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                        datasets: [{
+                            label: 'Shares Issued',
+                            data: [150000, 180000, 220000, 280000, 350000, 420000, 580000, 720000, 900000, 1200000, 1800000, 2400000],
+                            borderColor: '#08CB00',
+                            backgroundColor: 'rgba(8, 203, 0, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // Types Chart
+            const typesCtx = document.getElementById('typesChart');
+            if (typesCtx) {
+                new Chart(typesCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Individual', 'Corporate', 'Joint'],
+                        datasets: [{
+                            data: [65, 30, 5],
+                            backgroundColor: ['#08CB00', '#1E293B', '#94A3B8'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

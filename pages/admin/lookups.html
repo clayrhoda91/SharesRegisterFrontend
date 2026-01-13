@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lookup Tables - Share Register System</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo" style="background: linear-gradient(135deg, #1a1a2e, #16213e);"><svg width="20"
+                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg></div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle" style="color: var(--color-primary);">Super Admin</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <a href="dashboard.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" />
+                                <rect x="14" y="3" width="7" height="7" />
+                                <rect x="3" y="14" width="7" height="7" />
+                                <rect x="14" y="14" width="7" height="7" />
+                            </svg></span><span class="nav-item-text">Dashboard</span></a>
+                    <a href="banks.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 21h18" />
+                                <path d="M5 21V7l7-4 7 4v14" />
+                            </svg></span><span class="nav-item-text">Banks</span></a>
+                    <a href="branches.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="10" r="3" />
+                                <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
+                            </svg></span><span class="nav-item-text">Branches</span></a>
+                    <a href="lookups.html" class="nav-item active"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 3v18M3 12h18" />
+                            </svg></span><span class="nav-item-text">Lookups</span></a>
+                </div>
+            </nav>
+        </aside>
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn"><svg width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg></button>
+                    <nav class="header-breadcrumb"><a href="dashboard.html">Admin</a><span
+                            class="header-breadcrumb-separator">/</span><span>Lookup Tables</span></nav>
+                </div>
+                <div class="header-right"><button class="theme-toggle" id="themeToggle"><svg width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg></button></div>
+            </header>
+            <div class="dashboard-content page-transition-enter">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">Lookup Tables</h2>
+                        <p class="content-subtitle">Manage dropdown options for forms</p>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs mb-5">
+                    <button class="tab active" data-tab="genders">Genders</button>
+                    <button class="tab" data-tab="nationalities">Nationalities</button>
+                    <button class="tab" data-tab="idTypes">ID Card Types</button>
+                    <button class="tab" data-tab="locations">Locations</button>
+                    <button class="tab" data-tab="ownershipTypes">Ownership Types</button>
+                </div>
+
+                <!-- Genders Tab -->
+                <div class="tab-content active" id="genders">
+                    <div class="card">
+                        <div class="card-header flex justify-between items-center">
+                            <h3 class="card-title">Genders</h3>
+                            <button class="btn btn-primary btn-sm" onclick="openModal('genders')"><svg width="14"
+                                    height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg> Add</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Male</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Female</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nationalities Tab -->
+                <div class="tab-content" id="nationalities">
+                    <div class="card">
+                        <div class="card-header flex justify-between items-center">
+                            <h3 class="card-title">Nationalities</h3><button class="btn btn-primary btn-sm"
+                                onclick="openModal('nationalities')"><svg width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg> Add</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Ghanaian</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Nigerian</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>British</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ID Types Tab -->
+                <div class="tab-content" id="idTypes">
+                    <div class="card">
+                        <div class="card-header flex justify-between items-center">
+                            <h3 class="card-title">ID Card Types</h3><button class="btn btn-primary btn-sm"
+                                onclick="openModal('idTypes')"><svg width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg> Add</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Ghana Card</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Passport</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Voter's ID</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Locations Tab -->
+                <div class="tab-content" id="locations">
+                    <div class="card">
+                        <div class="card-header flex justify-between items-center">
+                            <h3 class="card-title">Locations</h3><button class="btn btn-primary btn-sm"
+                                onclick="openModal('locations')"><svg width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg> Add</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Greater Accra</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Ashanti</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Central</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Western</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ownership Types Tab -->
+                <div class="tab-content" id="ownershipTypes">
+                    <div class="card">
+                        <div class="card-header flex justify-between items-center">
+                            <h3 class="card-title">Ownership Types</h3><button class="btn btn-primary btn-sm"
+                                onclick="openModal('ownershipTypes')"><svg width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg> Add</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Limited Liability</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Sole Proprietorship</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Partnership</td>
+                                        <td><button class="btn btn-icon btn-ghost btn-sm"><svg width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                </svg></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="lookupModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add Entry</h3><button class="modal-close"
+                    onclick="closeModal()">&times;</button>
+            </div>
+            <form id="lookupForm">
+                <div class="modal-body">
+                    <div class="form-group"><label class="form-label required">Name</label><input type="text"
+                            id="entryName" class="form-input" required></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-ghost"
+                        onclick="closeModal()">Cancel</button><button type="submit"
+                        class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+
+        let currentTable = '';
+        function openModal(table) { currentTable = table; document.getElementById('modalTitle').textContent = 'Add Entry'; document.getElementById('lookupModal').classList.add('active'); }
+        function closeModal() { document.getElementById('lookupModal').classList.remove('active'); }
+        document.getElementById('lookupForm').addEventListener('submit', e => { e.preventDefault(); Helpers.showToast('Entry saved', 'success'); closeModal(); });
+        document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => { document.getElementById('sidebar').classList.add('open'); document.getElementById('mobileOverlay').classList.add('visible'); });
+        document.getElementById('mobileOverlay')?.addEventListener('click', function () { document.getElementById('sidebar').classList.remove('open'); this.classList.remove('visible'); });
+    </script>
+</body>
+
+</html>

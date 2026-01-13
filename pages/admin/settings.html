@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Admin Portal</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar admin-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle" style="color: var(--color-primary);">Super Admin</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Overview</div><a href="dashboard.html" class="nav-item"><span
+                            class="nav-item-icon">📊</span><span class="nav-item-text">Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Bank Management</div><a href="banks.html" class="nav-item"><span
+                            class="nav-item-icon">🏦</span><span class="nav-item-text">Banks</span></a><a
+                        href="branches.html" class="nav-item"><span class="nav-item-icon">📍</span><span
+                            class="nav-item-text">Branches</span></a><a href="shares-allocation.html"
+                        class="nav-item"><span class="nav-item-icon">📦</span><span class="nav-item-text">Share
+                            Allocation</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Lookup Tables</div><a href="lookups.html" class="nav-item"><span
+                            class="nav-item-icon">📋</span><span class="nav-item-text">Manage Lookups</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Users & Access</div><a href="users.html" class="nav-item"><span
+                            class="nav-item-icon">👥</span><span class="nav-item-text">User Management</span></a><a
+                        href="settings.html" class="nav-item active"><span class="nav-item-icon">⚙️</span><span
+                            class="nav-item-text">Settings</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">SA
+                    </div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">System Admin</div>
+                        <div class="sidebar-user-role" style="color: var(--color-primary);">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left"><button class="btn-icon btn-ghost" id="mobileMenuBtn">☰</button>
+                    <h1 class="header-title">Settings</h1>
+                </div>
+                <div class="header-right"><button class="theme-toggle" id="themeToggle">🌙</button><a
+                        href="../admin-login.html" class="btn btn-ghost btn-sm">Logout</a></div>
+            </header>
+            <div class="dashboard-content page-transition-enter">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">System Settings</h2>
+                        <p class="content-subtitle">Configure system-wide settings and preferences</p>
+                    </div>
+                </div>
+
+                <!-- Settings Tabs -->
+                <div class="tabs mb-6">
+                    <button class="tab active" data-tab="general">General</button>
+                    <button class="tab" data-tab="shares">Share Settings</button>
+                    <button class="tab" data-tab="security">Security</button>
+                    <button class="tab" data-tab="notifications">Notifications</button>
+                </div>
+
+                <!-- General Settings -->
+                <div class="tab-content active" id="general">
+                    <div class="card mb-6">
+                        <div class="card-header">
+                            <h3 class="card-title">Organization Information</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="orgForm">
+                                <div class="form-row form-row-2">
+                                    <div class="form-group"><label class="form-label required">Organization
+                                            Name</label><input type="text" class="form-input" value="Community Bank Ltd"
+                                            required></div>
+                                    <div class="form-group"><label class="form-label">Trading Name</label><input
+                                            type="text" class="form-input" value="Community Bank"></div>
+                                </div>
+                                <div class="form-row form-row-2">
+                                    <div class="form-group"><label class="form-label">Registration Number</label><input
+                                            type="text" class="form-input" value="BNK-2010-12345"></div>
+                                    <div class="form-group"><label class="form-label">Tax ID</label><input type="text"
+                                            class="form-input" value="TIN-9876543210"></div>
+                                </div>
+                                <div class="form-group"><label class="form-label">Address</label><textarea
+                                        class="form-input form-textarea"
+                                        rows="2">123 Banking Street, Accra, Ghana</textarea></div>
+                                <div class="form-row form-row-2">
+                                    <div class="form-group"><label class="form-label">Contact Email</label><input
+                                            type="email" class="form-input" value="info@communitybank.gh"></div>
+                                    <div class="form-group"><label class="form-label">Contact Phone</label><input
+                                            type="tel" class="form-input" value="+233 30 250 1234"></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">System Preferences</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row form-row-2">
+                                <div class="form-group"><label class="form-label">Date Format</label><select
+                                        class="form-input form-select">
+                                        <option>DD/MM/YYYY</option>
+                                        <option>MM/DD/YYYY</option>
+                                        <option>YYYY-MM-DD</option>
+                                    </select></div>
+                                <div class="form-group"><label class="form-label">Currency</label><select
+                                        class="form-input form-select">
+                                        <option>GHS - Ghana Cedi</option>
+                                        <option>USD - US Dollar</option>
+                                        <option>GBP - British Pound</option>
+                                    </select></div>
+                            </div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input" checked><span class="form-check-label">Enable dark mode
+                                        by default for all users</span></label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Settings -->
+                <div class="tab-content" id="shares">
+                    <div class="card mb-6">
+                        <div class="card-header">
+                            <h3 class="card-title">Share Configuration</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="shareForm">
+                                <div class="form-row form-row-2">
+                                    <div class="form-group"><label class="form-label required">Share Price
+                                            (GHS)</label><input type="number" class="form-input" value="1.00"
+                                            step="0.01" min="0.01" required></div>
+                                    <div class="form-group"><label class="form-label required">Minimum
+                                            Purchase</label><input type="number" class="form-input" value="100" min="1"
+                                            required></div>
+                                </div>
+                                <div class="form-row form-row-2">
+                                    <div class="form-group"><label class="form-label">Maximum Shares per
+                                            Individual</label><input type="number" class="form-input" value="500000"
+                                            min="1"></div>
+                                    <div class="form-group"><label class="form-label">Maximum Shares per
+                                            Corporate</label><input type="number" class="form-input" value="1000000"
+                                            min="1"></div>
+                                </div>
+                                <div class="form-group"><label class="form-check"><input type="checkbox"
+                                            class="form-check-input" checked><span class="form-check-label">Allow share
+                                            transfers between shareholders</span></label></div>
+                                <div class="form-group"><label class="form-check"><input type="checkbox"
+                                            class="form-check-input"><span class="form-check-label">Require admin
+                                            approval for transfers exceeding 10,000 shares</span></label></div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Certificate Settings</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group"><label class="form-label">Certificate Prefix</label><input
+                                    type="text" class="form-input" value="CBL-CERT-" style="max-width:300px;"></div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input" checked><span class="form-check-label">Auto-generate
+                                        certificate numbers</span></label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="tab-content" id="security">
+                    <div class="card mb-6">
+                        <div class="card-header">
+                            <h3 class="card-title">Password Policy</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row form-row-2">
+                                <div class="form-group"><label class="form-label">Minimum Password Length</label><input
+                                        type="number" class="form-input" value="8" min="6" max="20"></div>
+                                <div class="form-group"><label class="form-label">Password Expiry (Days)</label><input
+                                        type="number" class="form-input" value="90" min="0"></div>
+                            </div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input" checked><span class="form-check-label">Require
+                                        uppercase letters</span></label></div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input" checked><span class="form-check-label">Require
+                                        numbers</span></label></div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input"><span class="form-check-label">Require special
+                                        characters</span></label></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Session Settings</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row form-row-2">
+                                <div class="form-group"><label class="form-label">Session Timeout
+                                        (Minutes)</label><input type="number" class="form-input" value="30" min="5">
+                                </div>
+                                <div class="form-group"><label class="form-label">Max Login Attempts</label><input
+                                        type="number" class="form-input" value="5" min="3"></div>
+                            </div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input" checked><span class="form-check-label">Enable
+                                        two-factor authentication for admins</span></label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="tab-content" id="notifications">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Email Notifications</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input" checked><span class="form-check-label">Send email on
+                                        new shareholder registration</span></label></div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input" checked><span class="form-check-label">Send email on
+                                        share issuance</span></label></div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input" checked><span class="form-check-label">Send email on
+                                        share transfer</span></label></div>
+                            <div class="form-group"><label class="form-check"><input type="checkbox"
+                                        class="form-check-input"><span class="form-check-label">Send daily transaction
+                                        summary to admin</span></label></div>
+                            <div class="form-group"><label class="form-label">Admin Notification Email</label><input
+                                    type="email" class="form-input" value="admin@communitybank.gh"
+                                    style="max-width:400px;"></div>
+                            <button class="btn btn-primary">Save Notification Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script>
+        document.querySelectorAll('.tab').forEach(tab => { tab.addEventListener('click', function () { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active')); this.classList.add('active'); document.getElementById(this.dataset.tab).classList.add('active'); }); });
+        document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); Helpers.showToast('Settings saved', 'success'); }));
+        document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => { document.getElementById('sidebar').classList.add('open'); document.getElementById('mobileOverlay').classList.add('visible'); });
+        document.getElementById('mobileOverlay')?.addEventListener('click', function () { document.getElementById('sidebar').classList.remove('open'); this.classList.remove('visible'); });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Issue Shares - Share Register System">
+    <title>Issue Shares - Share Register System</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../../wwwroot/css/user-dropdown.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SR</div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle">Banking System</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="../dashboard.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" />
+                                <rect x="14" y="14" width="7" height="7" rx="1" />
+                            </svg></span><span class="nav-item-text">Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Share Operations</div>
+                    <a href="issue.html" class="nav-item active"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg></span><span class="nav-item-text">Issue Shares</span></a>
+                    <a href="transfer.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                            </svg></span><span class="nav-item-text">Transfer Shares</span></a>
+                    <a href="dividends.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg></span><span class="nav-item-text">Dividends</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Support</div>
+                    <a href="../help.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg></span><span class="nav-item-text">Help & Support</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">John Doe</div>
+                        <div class="sidebar-user-role">Teller</div>
+                    </div>
+                    <svg class="sidebar-user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">John Doe</div>
+                            <div class="user-dropdown-email">john.doe@communitybank.gh</div>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>My Profile</a>
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>Settings</a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="../teller-login.html" class="user-dropdown-item logout"><svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn"><svg width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg></button>
+                    <nav class="header-breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <span>Issue Shares</span>
+                    </nav>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle"><svg width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg></button>
+                </div>
+            </header>
+
+            <div class="dashboard-content page-transition-enter">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">Issue New Shares</h2>
+                        <p class="content-subtitle">Issue shares to a shareholder from the bank's share pool</p>
+                    </div>
+                </div>
+
+                <div class="grid gap-6" style="grid-template-columns: 1fr 350px;">
+                    <!-- Issue Form -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Share Issuance Details</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="issueForm">
+                                <!-- Shareholder Selection -->
+                                <div class="form-group">
+                                    <label class="form-label required" for="shareholder">Select Shareholder</label>
+                                    <div class="flex gap-2">
+                                        <!-- Razor: asp-items="@Model.Shareholders" -->
+                                        <select id="shareholder" name="shareholder"
+                                            class="form-input form-select flex-1" data-searchable-dropdown required>
+                                            <option value="">Search or select shareholder...</option>
+                                            <option value="1">Acme Corporation Ltd (CS123456789)</option>
+                                            <option value="2">Kwame Asante (GHA-123456789-0)</option>
+                                            <option value="3">Ghana Holdings PLC (CS987654321)</option>
+                                            <option value="4">Ama Mensah (GHA-987654321-0)</option>
+                                        </select>
+                                        <a href="../shareholders/lookup.html" class="btn btn-secondary">+ New</a>
+                                    </div>
+                                </div>
+
+                                <!-- Selected Shareholder Info -->
+                                <div id="shareholderInfo" class="mb-5 hidden">
+                                    <div class="card"
+                                        style="background: var(--color-bg-alt); border: 1px dashed var(--color-border);">
+                                        <div class="card-body" style="padding: var(--space-4);">
+                                            <div class="flex items-center gap-3">
+                                                <div class="avatar" id="shAvatar">KA</div>
+                                                <div class="flex-1">
+                                                    <div class="font-medium" id="shName">Kwame Asante</div>
+                                                    <div class="text-sm text-secondary" id="shType">Individual ·
+                                                        GHA-123456789-0</div>
+                                                </div>
+                                                <div class="text-right">
+                                                    <div class="font-semibold" id="shShares">182,500</div>
+                                                    <div class="text-xs text-tertiary">Current Shares</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Share Details -->
+                                <div class="form-row form-row-2">
+                                    <div class="form-group">
+                                        <label class="form-label required" for="numberOfShares">Number of Shares</label>
+                                        <input type="number" id="numberOfShares" name="numberOfShares"
+                                            class="form-input" min="1" placeholder="Enter number of shares" required>
+                                        <!-- Razor: @Model.AvailableShares -->
+                                        <span class="form-helper">Available: 580,000 shares</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label required" for="pricePerShare">Price per Share
+                                            (GHS)</label>
+                                        <!-- Razor: asp-for="PricePerShare" value="@Model.CurrentSharePrice" -->
+                                        <input type="number" id="pricePerShare" name="pricePerShare" class="form-input"
+                                            min="0.01" step="0.01" value="1.00" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row form-row-2">
+                                    <div class="form-group">
+                                        <label class="form-label required" for="bank">Bank</label>
+                                        <!-- Razor: asp-items="@Model.Banks" -->
+                                        <select id="bank" name="bank" class="form-input form-select" required>
+                                            <option value="">Select bank...</option>
+                                            <option value="1" selected>Community Bank Ltd</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="branch">Branch</label>
+                                        <!-- Razor: asp-items="@Model.Branches" -->
+                                        <select id="branch" name="branch" class="form-input form-select">
+                                            <option value="">Select branch...</option>
+                                            <option value="1">Head Office</option>
+                                            <option value="2">Accra Mall Branch</option>
+                                            <option value="3">Kumasi Branch</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label required" for="transactionDate">Transaction Date</label>
+                                    <input type="date" id="transactionDate" name="transactionDate" class="form-input"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="notes">Notes</label>
+                                    <textarea id="notes" name="notes" class="form-input form-textarea" rows="2"
+                                        placeholder="Optional transaction notes..."></textarea>
+                                </div>
+
+                                <!-- Next of Kin section removed as per requirements -->
+
+                                <div class="divider"></div>
+
+                                <div class="flex gap-3 justify-end">
+                                    <button type="button" class="btn btn-ghost"
+                                        onclick="window.history.back()">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                        Issue Shares
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Summary Panel -->
+                    <div>
+                        <div class="card card-glass">
+                            <div class="card-header">
+                                <h3 class="card-title">Transaction Summary</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="flex justify-between mb-3">
+                                    <span class="text-secondary">Number of Shares</span>
+                                    <span class="font-medium" id="summaryShares">0</span>
+                                </div>
+                                <div class="flex justify-between mb-3">
+                                    <span class="text-secondary">Price per Share</span>
+                                    <span class="font-medium">GHS <span id="summaryPrice">1.00</span></span>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="flex justify-between mb-3">
+                                    <span class="text-secondary">Subtotal</span>
+                                    <span class="font-medium">GHS <span id="summarySubtotal">0.00</span></span>
+                                </div>
+                                <div class="flex justify-between mb-4">
+                                    <span class="text-secondary">Processing Fee (0%)</span>
+                                    <span class="font-medium">GHS 0.00</span>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="flex justify-between pt-2">
+                                    <span class="font-semibold">Total Amount</span>
+                                    <span class="text-xl font-bold text-brand">GHS <span
+                                            id="summaryTotal">0.00</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-4">
+                            <div class="alert-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 16v-4" />
+                                    <path d="M12 8h.01" />
+                                </svg></div>
+                            <div class="alert-content">
+                                <div class="alert-message">This transaction will be recorded in the share register and a
+                                    certificate will be generated.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script src="../../wwwroot/js/components/modal.js"></script>
+    <script src="../../wwwroot/js/components/searchable-dropdown.js"></script>
+    <script src="../../wwwroot/js/components/user-dropdown.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const shareholderSelect = document.getElementById('shareholder');
+            const shareholderInfo = document.getElementById('shareholderInfo');
+            const numberOfShares = document.getElementById('numberOfShares');
+            const pricePerShare = document.getElementById('pricePerShare');
+            const form = document.getElementById('issueForm');
+
+            // Set today's date
+            document.getElementById('transactionDate').valueAsDate = new Date();
+
+            // Show shareholder info when selected
+            shareholderSelect.addEventListener('change', function () {
+                if (this.value) {
+                    shareholderInfo.classList.remove('hidden');
+                    // Razor: This would load real data via AJAX or from Model
+                    const mockData = {
+                        '1': { name: 'Acme Corporation Ltd', type: 'Corporate · CS123456789', shares: '245,000', initials: 'AC' },
+                        '2': { name: 'Kwame Asante', type: 'Individual · GHA-123456789-0', shares: '182,500', initials: 'KA' },
+                        '3': { name: 'Ghana Holdings PLC', type: 'Corporate · CS987654321', shares: '156,800', initials: 'GH' },
+                        '4': { name: 'Ama Mensah', type: 'Individual · GHA-987654321-0', shares: '124,200', initials: 'AM' }
+                    };
+                    const data = mockData[this.value];
+                    if (data) {
+                        document.getElementById('shName').textContent = data.name;
+                        document.getElementById('shType').textContent = data.type;
+                        document.getElementById('shShares').textContent = data.shares;
+                        document.getElementById('shAvatar').textContent = data.initials;
+                    }
+                } else {
+                    shareholderInfo.classList.add('hidden');
+                }
+            });
+
+            // Update summary
+            function updateSummary() {
+                const shares = parseInt(numberOfShares.value) || 0;
+                const price = parseFloat(pricePerShare.value) || 0;
+                const total = shares * price;
+
+                document.getElementById('summaryShares').textContent = Helpers.formatNumber(shares);
+                document.getElementById('summaryPrice').textContent = price.toFixed(2);
+                document.getElementById('summarySubtotal').textContent = Helpers.formatNumber(total, 2);
+                document.getElementById('summaryTotal').textContent = Helpers.formatNumber(total, 2);
+            }
+
+            numberOfShares.addEventListener('input', updateSummary);
+            pricePerShare.addEventListener('input', updateSummary);
+
+            // Form submission
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<span class="spinner spinner-sm"></span> Processing...';
+                submitBtn.disabled = true;
+
+                // Simulate API
+                await new Promise(r => setTimeout(r, 1500));
+
+                const modal = new Modal();
+                modal.open({
+                    title: 'Shares Issued Successfully',
+                    content: `
+                        <div class="text-center">
+                            <div class="stat-card-icon" style="width: 64px; height: 64px; margin: 0 auto 16px; background: var(--color-success-light); color: var(--color-success);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <h3 class="font-semibold mb-2">Transaction Complete</h3>
+                            <p class="text-secondary">${Helpers.formatNumber(numberOfShares.value)} shares have been issued successfully.</p>
+                            <p class="text-sm text-tertiary mt-2">Transaction ID: <strong>TXN-2024-00156</strong></p>
+                        </div>
+                    `,
+                    footer: `
+                        <button class="btn btn-secondary" onclick="window.location.reload()">Issue More</button>
+                        <a href="../dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+                    `
+                });
+            });
+
+            // Theme & mobile
+            document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+                document.getElementById('sidebar').classList.add('open');
+                document.getElementById('mobileOverlay').classList.add('visible');
+            });
+            document.getElementById('mobileOverlay')?.addEventListener('click', function () {
+                document.getElementById('sidebar').classList.remove('open');
+                this.classList.remove('visible');
+            });
+        });
+    </script>
+</body>
+
+</html>

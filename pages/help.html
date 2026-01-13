@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Help & Documentation - Share Register System">
+    <title>Help - Share Register System</title>
+    <link rel="stylesheet" href="../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../wwwroot/css/user-dropdown.css">
+    <style>
+        /* Clean Header */
+        .help-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .help-header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .help-header-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            color: white;
+            border-radius: var(--radius-lg);
+        }
+
+        /* Search Box - Clean Style */
+        .help-search {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .help-search input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+            background: var(--bg-primary);
+        }
+
+        .help-search input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-100);
+        }
+
+        .help-search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+
+        .search-result-count {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.75rem;
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        /* Tabs */
+        .help-tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 24px;
+        }
+
+        .help-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: color var(--transition-fast);
+        }
+
+        .help-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .help-tab.active {
+            color: var(--color-primary);
+        }
+
+        .help-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transform: scaleX(0);
+            transition: transform var(--transition-fast);
+        }
+
+        .help-tab.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Panels */
+        .help-panel {
+            display: none;
+        }
+
+        .help-panel.active {
+            display: block;
+        }
+
+        .help-content-area {
+            min-height: 400px;
+        }
+
+        /* Topic Cards */
+        .topic-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .help-topic-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .help-topic-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .help-topic-card.search-match {
+            border-color: var(--color-primary);
+            background: var(--color-primary-50);
+        }
+
+        .topic-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .topic-card-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary-100);
+            color: var(--color-primary);
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+        }
+
+        .topic-card-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .topic-card-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Guide Steps */
+        .guide-section {
+            margin-bottom: 32px;
+        }
+
+        .guide-section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .guide-step {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            margin-bottom: 12px;
+            transition: all var(--transition-fast);
+        }
+
+        .guide-step:hover {
+            border-color: var(--color-primary-200);
+        }
+
+        .guide-step.search-match {
+            border-color: var(--color-primary);
+            background: var(--color-primary-50);
+        }
+
+        .guide-step-number {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .guide-step-content h4 {
+            font-weight: 600;
+            margin: 0 0 4px;
+            color: var(--text-primary);
+        }
+
+        .guide-step-content p {
+            margin: 0;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* FAQ */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .faq-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-fast);
+        }
+
+        .faq-item:hover {
+            border-color: var(--color-primary-200);
+        }
+
+        .faq-item.search-match {
+            border-color: var(--color-primary);
+            background: var(--color-primary-50);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .faq-question svg {
+            color: var(--text-tertiary);
+            transition: transform var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-question svg {
+            transform: rotate(180deg);
+            color: var(--color-primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 400px;
+        }
+
+        .faq-answer-content {
+            padding: 0 20px 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* No Results */
+        .no-results-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--text-tertiary);
+        }
+
+        .no-results-icon {
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .no-results-message h3 {
+            margin: 0 0 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .no-results-message p {
+            margin: 0 0 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Sidebar */
+        .help-sidebar {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 24px;
+        }
+
+        .sidebar-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            color: white;
+            border-radius: var(--radius-md);
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        .contact-value {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .tip-check {
+            color: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 1024px) {
+            .help-layout {
+                grid-template-columns: 1fr !important;
+            }
+
+            .help-sidebar {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .help-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .help-search {
+                max-width: 100%;
+            }
+
+            .topic-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .help-tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SR</div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle">Banking System</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" />
+                                <rect x="14" y="14" width="7" height="7" rx="1" />
+                            </svg></span><span class="nav-item-text">Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Shareholders</div>
+                    <a href="shareholders/lookup.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg></span><span class="nav-item-text">Lookup</span></a>
+                    <a href="shareholders/list.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg></span><span class="nav-item-text">All Shareholders</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Share Operations</div>
+                    <a href="shares/issue.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg></span><span class="nav-item-text">Issue Shares</span></a>
+                    <a href="shares/transfer.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                            </svg></span><span class="nav-item-text">Transfer Shares</span></a>
+                    <a href="shares/dividends.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg></span><span class="nav-item-text">Dividends</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Support</div>
+                    <a href="help.html" class="nav-item active"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg></span><span class="nav-item-text">Help & Support</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">John Doe</div>
+                        <div class="sidebar-user-role">Teller</div>
+                    </div>
+                    <svg class="sidebar-user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">John Doe</div>
+                            <div class="user-dropdown-email">john.doe@communitybank.gh</div>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>My Profile</a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="teller-login.html" class="user-dropdown-item logout"><svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn"><svg width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg></button>
+                    <nav class="header-breadcrumb">
+                        <a href="dashboard.html">Dashboard</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <span>Help & Support</span>
+                    </nav>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle"><svg width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg></button>
+                </div>
+            </header>
+
+            <div class="dashboard-content page-transition-enter">
+                <!-- Header -->
+                <div class="help-header">
+                    <h1>
+                        <span class="help-header-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </span>
+                        Help & Support
+                    </h1>
+                    <div class="help-search">
+                        <svg class="help-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="M21 21l-4.35-4.35" />
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search topics...">
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="help-tabs">
+                    <button class="help-tab active" data-tab="topics">Topics</button>
+                    <button class="help-tab" data-tab="guides">Step-by-Step Guides</button>
+                    <button class="help-tab" data-tab="faq">FAQ</button>
+                </div>
+
+                <!-- Content Layout -->
+                <div class="help-layout grid gap-6" style="grid-template-columns: 1fr 300px;">
+                    <div class="help-content-area">
+                        <!-- Topics Panel -->
+                        <div class="help-panel active" id="topics" data-section="topics">
+                            <div class="topic-cards">
+                                <div class="help-topic-card" onclick="location.href='#'">
+                                    <div class="topic-card-header">
+                                        <div class="topic-card-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                            </svg>
+                                        </div>
+                                        <div class="topic-card-title">Getting Started</div>
+                                    </div>
+                                    <div class="topic-card-desc">Learn how to log in, navigate the dashboard, and
+                                        understand the key features of the system.</div>
+                                </div>
+
+                                <div class="help-topic-card">
+                                    <div class="topic-card-header">
+                                        <div class="topic-card-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                                <circle cx="9" cy="7" r="4" />
+                                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                            </svg>
+                                        </div>
+                                        <div class="topic-card-title">Managing Shareholders</div>
+                                    </div>
+                                    <div class="topic-card-desc">Add, edit, and manage individual and corporate
+                                        shareholder records including next of kin.</div>
+                                </div>
+
+                                <div class="help-topic-card">
+                                    <div class="topic-card-header">
+                                        <div class="topic-card-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <circle cx="12" cy="12" r="10" />
+                                                <path d="M12 8v8" />
+                                                <path d="M8 12h8" />
+                                            </svg>
+                                        </div>
+                                        <div class="topic-card-title">Issuing Shares</div>
+                                    </div>
+                                    <div class="topic-card-desc">Issue new shares to shareholders with proper
+                                        documentation and payment recording.</div>
+                                </div>
+
+                                <div class="help-topic-card">
+                                    <div class="topic-card-header">
+                                        <div class="topic-card-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                                            </svg>
+                                        </div>
+                                        <div class="topic-card-title">Transferring Shares</div>
+                                    </div>
+                                    <div class="topic-card-desc">Transfer shares between shareholders with full audit
+                                        trail and documentation.</div>
+                                </div>
+
+                                <div class="help-topic-card">
+                                    <div class="topic-card-header">
+                                        <div class="topic-card-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <line x1="12" y1="1" x2="12" y2="23" />
+                                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                            </svg>
+                                        </div>
+                                        <div class="topic-card-title">Dividend Management</div>
+                                    </div>
+                                    <div class="topic-card-desc">Declare dividends, calculate distributions, and manage
+                                        payment schedules.</div>
+                                </div>
+
+                                <div class="help-topic-card">
+                                    <div class="topic-card-header">
+                                        <div class="topic-card-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                                <polyline points="14 2 14 8 20 8" />
+                                                <line x1="16" y1="13" x2="8" y2="13" />
+                                                <line x1="16" y1="17" x2="8" y2="17" />
+                                            </svg>
+                                        </div>
+                                        <div class="topic-card-title">Reports & Exports</div>
+                                    </div>
+                                    <div class="topic-card-desc">Generate reports, export data, and access transaction
+                                        history.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Guides Panel -->
+                        <div class="help-panel" id="guides" data-section="guides">
+                            <div class="guide-section">
+                                <div class="guide-section-title">Adding a New Shareholder</div>
+                                <div class="guide-step">
+                                    <div class="guide-step-number">1</div>
+                                    <div class="guide-step-content">
+                                        <h4>Navigate to Shareholders</h4>
+                                        <p>Go to Shareholders → All Shareholders from the sidebar menu.</p>
+                                    </div>
+                                </div>
+                                <div class="guide-step">
+                                    <div class="guide-step-number">2</div>
+                                    <div class="guide-step-content">
+                                        <h4>Click Add Shareholder</h4>
+                                        <p>Click the "Add Shareholder" button and select Individual or Corporate type.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="guide-step">
+                                    <div class="guide-step-number">3</div>
+                                    <div class="guide-step-content">
+                                        <h4>Fill Required Fields</h4>
+                                        <p>Complete all fields marked with *. Ensure ID documents are valid and current.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="guide-step">
+                                    <div class="guide-step-number">4</div>
+                                    <div class="guide-step-content">
+                                        <h4>Review and Submit</h4>
+                                        <p>Review all information on the summary page and click "Create Shareholder".
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="guide-section">
+                                <div class="guide-section-title">Processing a Share Transfer</div>
+                                <div class="guide-step">
+                                    <div class="guide-step-number">1</div>
+                                    <div class="guide-step-content">
+                                        <h4>Open Transfer Page</h4>
+                                        <p>Navigate to Share Operations → Transfer Shares.</p>
+                                    </div>
+                                </div>
+                                <div class="guide-step">
+                                    <div class="guide-step-number">2</div>
+                                    <div class="guide-step-content">
+                                        <h4>Select Shareholders</h4>
+                                        <p>Choose the source (From) and destination (To) shareholders.</p>
+                                    </div>
+                                </div>
+                                <div class="guide-step">
+                                    <div class="guide-step-number">3</div>
+                                    <div class="guide-step-content">
+                                        <h4>Enter Share Amount</h4>
+                                        <p>Enter the number of shares to transfer. Use quick-select buttons if needed.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="guide-step">
+                                    <div class="guide-step-number">4</div>
+                                    <div class="guide-step-content">
+                                        <h4>Complete Transfer</h4>
+                                        <p>Add optional notes and click "Complete Transfer" to process.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Panel -->
+                        <div class="help-panel" id="faq" data-section="faq">
+                            <div class="faq-list">
+                                <div class="faq-item">
+                                    <div class="faq-question" onclick="toggleFaq(this)">
+                                        <span>How do I reset my password?</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="6 9 12 15 18 9" />
+                                        </svg>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <div class="faq-answer-content">
+                                            Contact your system administrator to reset your password. For security
+                                            reasons, password resets must be performed by an admin. You can also use the
+                                            "Forgot Password" link on the login page if email recovery is enabled.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <div class="faq-question" onclick="toggleFaq(this)">
+                                        <span>What's the difference between Individual and Corporate
+                                            shareholders?</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="6 9 12 15 18 9" />
+                                        </svg>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <div class="faq-answer-content">
+                                            <strong>Individual shareholders</strong> are natural persons holding shares
+                                            personally. They require personal ID (Ghana Card, Passport, etc.).<br><br>
+                                            <strong>Corporate shareholders</strong> are registered businesses requiring
+                                            business registration details and incorporation date.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <div class="faq-question" onclick="toggleFaq(this)">
+                                        <span>How do I correct a mistake in a shareholder's record?</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="6 9 12 15 18 9" />
+                                        </svg>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <div class="faq-answer-content">
+                                            Navigate to the shareholder's profile and click "Edit Details". Make
+                                            corrections and save. All changes are logged in the audit trail for
+                                            compliance.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <div class="faq-question" onclick="toggleFaq(this)">
+                                        <span>What if I enter the wrong number of shares during issuance?</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="6 9 12 15 18 9" />
+                                        </svg>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <div class="faq-answer-content">
+                                            Share issuances cannot be deleted for audit compliance. Create a reversal
+                                            transaction (transfer out the incorrect amount) and issue the correct
+                                            amount. Document the reason in notes.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <div class="faq-question" onclick="toggleFaq(this)">
+                                        <span>How are dividends calculated?</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="6 9 12 15 18 9" />
+                                        </svg>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <div class="faq-answer-content">
+                                            Dividends are calculated by multiplying the rate per share by shares held as
+                                            of the record date. Example: GHS 0.10 rate × 1,000 shares = GHS 100.00.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="faq-item">
+                                    <div class="faq-question" onclick="toggleFaq(this)">
+                                        <span>Why must Next of Kin percentages total 100%?</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="6 9 12 15 18 9" />
+                                        </svg>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <div class="faq-answer-content">
+                                            The 100% requirement ensures all shares can be properly distributed to
+                                            beneficiaries for estate planning. Less than 100% leaves shares unassigned;
+                                            more causes disputes.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="help-sidebar">
+                        <div class="sidebar-section">
+                            <div class="sidebar-section-title">Contact Support</div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                </div>
+                                <div class="contact-details">
+                                    <div class="contact-label">Phone</div>
+                                    <div class="contact-value">030 123 4567</div>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                </div>
+                                <div class="contact-details">
+                                    <div class="contact-label">Email</div>
+                                    <div class="contact-value">support@bank.gh</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <div class="sidebar-section-title">Quick Tips</div>
+                            <div class="tip-item">
+                                <span class="tip-check">✓</span>
+                                <span>Use Ctrl+K to search anywhere</span>
+                            </div>
+                            <div class="tip-item">
+                                <span class="tip-check">✓</span>
+                                <span>Always verify shareholder ID before transactions</span>
+                            </div>
+                            <div class="tip-item">
+                                <span class="tip-check">✓</span>
+                                <span>Keep beneficiary info up to date</span>
+                            </div>
+                            <div class="tip-item">
+                                <span class="tip-check">✓</span>
+                                <span>Use theme toggle for dark mode</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <div class="sidebar-section-title">System Info</div>
+                            <div class="text-center text-sm text-tertiary">
+                                <div>ShareReg v2.1.0</div>
+                                <div class="text-xs mt-1">© 2024 Community Bank</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../wwwroot/js/utils/helpers.js"></script>
+    <script src="../wwwroot/js/components/user-dropdown.js"></script>
+    <script src="../wwwroot/js/help_search_func.js"></script>
+</body>
+
+</html>

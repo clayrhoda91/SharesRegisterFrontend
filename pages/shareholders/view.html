@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shareholder Details - Share Register System">
+    <title>Shareholder Details - Share Register System</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../../wwwroot/css/user-dropdown.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SR</div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle">Banking System</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="../dashboard.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" />
+                                <rect x="14" y="14" width="7" height="7" rx="1" />
+                            </svg></span><span class="nav-item-text">Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Shareholders</div>
+                    <a href="lookup.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg></span><span class="nav-item-text">Lookup</span></a>
+                    <a href="list.html" class="nav-item active"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg></span><span class="nav-item-text">All Shareholders</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Share Operations</div>
+                    <a href="../shares/issue.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg></span><span class="nav-item-text">Issue Shares</span></a>
+                    <a href="../shares/transfer.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                            </svg></span><span class="nav-item-text">Transfer Shares</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">John Doe</div>
+                        <div class="sidebar-user-role">Teller</div>
+                    </div>
+                    <svg class="sidebar-user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">John Doe</div>
+                            <div class="user-dropdown-email">john.doe@communitybank.gh</div>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>My Profile</a>
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>Settings</a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="../teller-login.html" class="user-dropdown-item logout"><svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn"><svg width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg></button>
+                    <nav class="header-breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <a href="list.html">Shareholders</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <span id="breadcrumbName">Shareholder Details</span>
+                    </nav>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle"><svg width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg></button>
+                </div>
+            </header>
+
+            <div class="dashboard-content page-transition-enter">
+                <!-- Header with actions -->
+                <div class="content-header">
+                    <div class="flex items-center gap-4">
+                        <a href="list.html" class="btn btn-icon btn-ghost">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M19 12H5" />
+                                <polyline points="12 19 5 12 12 5" />
+                            </svg>
+                        </a>
+                        <div>
+                            <h2 class="content-title" id="pageTitle">Shareholder Details</h2>
+                            <p class="content-subtitle" id="pageSubtitle">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="content-actions">
+                        <button class="btn btn-secondary" id="editBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                            </svg>
+                            Edit Details
+                        </button>
+                        <a href="../shares/issue.html" class="btn btn-primary" id="issueSharesBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg>
+                            Issue Shares
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Main content grid -->
+                <div class="grid gap-6" style="grid-template-columns: 1fr 350px;">
+                    <!-- Left column - Details -->
+                    <div class="flex flex-col gap-6">
+                        <!-- Profile Card -->
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="flex items-start gap-5">
+                                    <div class="avatar avatar-xl" id="avatarEl"
+                                        style="width: 80px; height: 80px; font-size: 28px;">KA</div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-3 mb-2">
+                                            <h3 class="font-semibold text-xl" id="displayName">Kwame Asante</h3>
+                                            <span class="badge badge-success" id="typeBadge">Individual</span>
+                                            <span class="badge badge-success" id="statusBadge">Active</span>
+                                        </div>
+                                        <div class="text-secondary mb-3" id="idNumber">GHA-123456789-0</div>
+                                        <div class="flex gap-6 text-sm">
+                                            <div class="flex items-center gap-2 text-tertiary">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="2">
+                                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                                </svg>
+                                                <span>Registered: <span id="registeredDate">Mar 5, 2019</span></span>
+                                            </div>
+                                            <div class="flex items-center gap-2 text-tertiary">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="2">
+                                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                                    <circle cx="12" cy="10" r="3" />
+                                                </svg>
+                                                <span id="locationDisplay">Greater Accra</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Details Tabs -->
+                        <div class="card">
+                            <div class="card-header" style="border-bottom: 1px solid var(--border-light);">
+                                <div class="flex gap-4">
+                                    <button class="btn btn-ghost tab-btn active" data-tab="personal">Personal
+                                        Info</button>
+                                    <button class="btn btn-ghost tab-btn" data-tab="contact">Contact</button>
+                                    <button class="btn btn-ghost tab-btn" data-tab="identification">ID
+                                        Documents</button>
+                                    <button class="btn btn-ghost tab-btn" data-tab="transactions">Transactions</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Personal Info Tab -->
+                                <div class="tab-content active" id="tab-personal">
+                                    <div class="grid gap-4" style="grid-template-columns: repeat(2, 1fr);">
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Full Name</div>
+                                            <div class="font-medium" id="fullName">Kwame Asante</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Date of Birth</div>
+                                            <div class="font-medium" id="dob">January 15, 1985</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Gender</div>
+                                            <div class="font-medium" id="gender">Male</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Nationality</div>
+                                            <div class="font-medium" id="nationality">Ghanaian</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Profession</div>
+                                            <div class="font-medium" id="profession">Business Owner</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Tax ID (TIN)</div>
+                                            <div class="font-medium" id="tin">C0012345678</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Contact Tab -->
+                                <div class="tab-content" id="tab-contact" style="display: none;">
+                                    <div class="grid gap-4" style="grid-template-columns: repeat(2, 1fr);">
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Phone Number</div>
+                                            <div class="font-medium" id="phone">+233 24 123 4567</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Alternative Phone</div>
+                                            <div class="font-medium" id="altPhone">+233 20 987 6543</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Email Address</div>
+                                            <div class="font-medium" id="email">kwame.asante@email.com</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Digital Address (GPS)</div>
+                                            <div class="font-medium" id="digitalAddress">GA-123-4567</div>
+                                        </div>
+                                        <div class="detail-item" style="grid-column: span 2;">
+                                            <div class="text-xs text-tertiary mb-1">Postal Address</div>
+                                            <div class="font-medium" id="postalAddress">P.O. Box CT 1234, Cantonments,
+                                                Accra</div>
+                                        </div>
+                                        <div class="detail-item" style="grid-column: span 2;">
+                                            <div class="text-xs text-tertiary mb-1">Residential Address</div>
+                                            <div class="font-medium" id="residentialAddress">15 Independence Avenue,
+                                                Ridge, Accra</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ID Documents Tab -->
+                                <div class="tab-content" id="tab-identification" style="display: none;">
+                                    <div class="grid gap-4" style="grid-template-columns: repeat(2, 1fr);">
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">ID Card Type</div>
+                                            <div class="font-medium" id="idType">Ghana Card</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">ID Card Number</div>
+                                            <div class="font-medium" id="idCardNumber">GHA-123456789-0</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Issue Date</div>
+                                            <div class="font-medium" id="idIssueDate">January 10, 2020</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="text-xs text-tertiary mb-1">Expiry Date</div>
+                                            <div class="font-medium" id="idExpiryDate">January 10, 2030</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Transactions Tab -->
+                                <div class="tab-content" id="tab-transactions" style="display: none;">
+                                    <div class="table-container">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Type</th>
+                                                    <th>Shares</th>
+                                                    <th>Price/Share</th>
+                                                    <th>Total Value</th>
+                                                    <th>Reference</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="transactionsTable">
+                                                <!-- Populated by JS -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right column - Summary -->
+                    <div class="flex flex-col gap-6">
+                        <!-- Share Holdings Card -->
+                        <div class="card card-glass">
+                            <div class="card-header">
+                                <h3 class="card-title">Share Holdings</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center mb-4">
+                                    <div class="text-4xl font-bold text-brand" id="totalShares">182,500</div>
+                                    <div class="text-sm text-tertiary">Total Shares Owned</div>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="flex justify-between mb-3">
+                                    <span class="text-secondary">Current Value</span>
+                                    <span class="font-semibold">GHS <span id="shareValue">182,500.00</span></span>
+                                </div>
+                                <div class="flex justify-between mb-3">
+                                    <span class="text-secondary">Price per Share</span>
+                                    <span class="font-medium">GHS 1.00</span>
+                                </div>
+                                <div class="flex justify-between mb-3">
+                                    <span class="text-secondary">Ownership %</span>
+                                    <span class="font-medium" id="ownershipPercent">0.73%</span>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="flex justify-between">
+                                    <span class="text-secondary">First Purchase</span>
+                                    <span class="text-sm" id="firstPurchaseDate">Mar 5, 2019</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Quick Actions</h3>
+                            </div>
+                            <div class="card-body flex flex-col gap-2">
+                                <a href="../shares/issue.html" class="btn btn-secondary w-full justify-start">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <path d="M12 8v8" />
+                                        <path d="M8 12h8" />
+                                    </svg>
+                                    Issue New Shares
+                                </a>
+                                <a href="../shares/transfer.html" class="btn btn-secondary w-full justify-start">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                        <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                                    </svg>
+                                    Transfer Shares
+                                </a>
+                                <a href="next-of-kin.html" class="btn btn-secondary w-full justify-start">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                        <circle cx="9" cy="7" r="4" />
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                    </svg>
+                                    Manage Next of Kin
+                                </a>
+                                <button class="btn btn-ghost w-full justify-start text-error" id="deactivateBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <line x1="15" y1="9" x2="9" y2="15" />
+                                        <line x1="9" y1="9" x2="15" y2="15" />
+                                    </svg>
+                                    Deactivate Shareholder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script src="../../wwwroot/js/components/modal.js"></script>
+    <script src="../../wwwroot/js/components/user-dropdown.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get shareholder ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const shareholderId = urlParams.get('id');
+
+            // Mock shareholder data (In production: fetch from API)
+            const shareholdersData = {
+                'GHA-123456789-0': {
+                    id: 'GHA-123456789-0',
+                    name: 'Kwame Asante',
+                    initials: 'KA',
+                    type: 'Individual',
+                    status: 'Active',
+                    registeredDate: '2019-03-05',
+                    location: 'Greater Accra',
+                    dob: '1985-01-15',
+                    gender: 'Male',
+                    nationality: 'Ghanaian',
+                    profession: 'Business Owner',
+                    tin: 'C0012345678',
+                    phone: '+233 24 123 4567',
+                    altPhone: '+233 20 987 6543',
+                    email: 'kwame.asante@email.com',
+                    digitalAddress: 'GA-123-4567',
+                    postalAddress: 'P.O. Box CT 1234, Cantonments, Accra',
+                    residentialAddress: '15 Independence Avenue, Ridge, Accra',
+                    idType: 'Ghana Card',
+                    idNumber: 'GHA-123456789-0',
+                    idIssueDate: '2020-01-10',
+                    idExpiryDate: '2030-01-10',
+                    totalShares: 182500,
+                    transactions: [
+                        { date: '2019-03-05', type: 'Purchase', shares: 50000, price: 1.00, ref: 'TXN-2019-00001' },
+                        { date: '2020-06-15', type: 'Purchase', shares: 75000, price: 1.00, ref: 'TXN-2020-00042' },
+                        { date: '2021-12-20', type: 'Purchase', shares: 57500, price: 1.00, ref: 'TXN-2021-00128' }
+                    ]
+                },
+                'CS123456789': {
+                    id: 'CS123456789',
+                    name: 'Acme Corporation Ltd',
+                    initials: 'AC',
+                    type: 'Corporate',
+                    status: 'Active',
+                    registeredDate: '2020-01-12',
+                    location: 'Greater Accra',
+                    ownershipType: 'Private Limited Company',
+                    tin: 'C9876543210',
+                    businessRegNumber: 'CS123456789',
+                    dateOfIncorporation: '2015-05-20',
+                    phone: '+233 30 212 3456',
+                    altPhone: '',
+                    email: 'shares@acmecorp.gh',
+                    digitalAddress: 'GA-456-7890',
+                    postalAddress: 'P.O. Box GP 5678, Accra',
+                    residentialAddress: '45 Liberation Road, Airport City, Accra',
+                    totalShares: 245000,
+                    transactions: [
+                        { date: '2020-01-12', type: 'Purchase', shares: 100000, price: 1.00, ref: 'TXN-2020-00005' },
+                        { date: '2021-03-08', type: 'Purchase', shares: 145000, price: 1.00, ref: 'TXN-2021-00034' }
+                    ]
+                }
+            };
+
+            // Default to first shareholder if ID not found
+            const data = shareholdersData[shareholderId] || shareholdersData['GHA-123456789-0'];
+
+            // Populate page
+            document.getElementById('breadcrumbName').textContent = data.name;
+            document.getElementById('pageTitle').textContent = data.name;
+            document.getElementById('pageSubtitle').textContent = `${data.type} Shareholder · ${data.id}`;
+            document.getElementById('avatarEl').textContent = data.initials;
+            document.getElementById('displayName').textContent = data.name;
+            document.getElementById('idNumber').textContent = data.id;
+            document.getElementById('registeredDate').textContent = Helpers.formatDate(data.registeredDate);
+            document.getElementById('locationDisplay').textContent = data.location;
+
+            // Type badge
+            const typeBadge = document.getElementById('typeBadge');
+            typeBadge.textContent = data.type;
+            typeBadge.className = `badge ${data.type === 'Corporate' ? 'badge-info' : 'badge-success'}`;
+
+            // Status badge
+            const statusBadge = document.getElementById('statusBadge');
+            statusBadge.textContent = data.status;
+            statusBadge.className = `badge ${data.status === 'Active' ? 'badge-success' : 'badge-secondary'}`;
+
+            // Personal info
+            document.getElementById('fullName').textContent = data.name;
+            document.getElementById('dob').textContent = data.dob ? Helpers.formatDate(data.dob) : '-';
+            document.getElementById('gender').textContent = data.gender || '-';
+            document.getElementById('nationality').textContent = data.nationality || '-';
+            document.getElementById('profession').textContent = data.profession || data.ownershipType || '-';
+            document.getElementById('tin').textContent = data.tin || '-';
+
+            // Contact
+            document.getElementById('phone').textContent = data.phone || '-';
+            document.getElementById('altPhone').textContent = data.altPhone || '-';
+            document.getElementById('email').textContent = data.email || '-';
+            document.getElementById('digitalAddress').textContent = data.digitalAddress || '-';
+            document.getElementById('postalAddress').textContent = data.postalAddress || '-';
+            document.getElementById('residentialAddress').textContent = data.residentialAddress || '-';
+
+            // ID Documents
+            document.getElementById('idType').textContent = data.idType || 'Business Registration';
+            document.getElementById('idCardNumber').textContent = data.idNumber || data.businessRegNumber || '-';
+            document.getElementById('idIssueDate').textContent = data.idIssueDate ? Helpers.formatDate(data.idIssueDate) : (data.dateOfIncorporation ? Helpers.formatDate(data.dateOfIncorporation) : '-');
+            document.getElementById('idExpiryDate').textContent = data.idExpiryDate ? Helpers.formatDate(data.idExpiryDate) : '-';
+
+            // Share holdings
+            document.getElementById('totalShares').textContent = Helpers.formatNumber(data.totalShares);
+            document.getElementById('shareValue').textContent = Helpers.formatNumber(data.totalShares, 2);
+            document.getElementById('ownershipPercent').textContent = ((data.totalShares / 25000000) * 100).toFixed(2) + '%';
+            document.getElementById('firstPurchaseDate').textContent = data.transactions.length > 0 ? Helpers.formatDate(data.transactions[0].date) : '-';
+
+            // Transactions table
+            const transactionsTable = document.getElementById('transactionsTable');
+            transactionsTable.innerHTML = data.transactions.map(t => `
+                <tr>
+                    <td>${Helpers.formatDate(t.date)}</td>
+                    <td><span class="badge ${t.type === 'Purchase' ? 'badge-success' : t.type === 'Transfer Out' ? 'badge-warning' : 'badge-info'}">${t.type}</span></td>
+                    <td class="font-medium">${t.type === 'Transfer Out' ? '-' : '+'}${Helpers.formatNumber(t.shares)}</td>
+                    <td>GHS ${t.price.toFixed(2)}</td>
+                    <td class="font-semibold">GHS ${Helpers.formatNumber(t.shares * t.price, 2)}</td>
+                    <td class="text-secondary">${t.ref}</td>
+                </tr>
+            `).join('');
+
+            // Update issue shares link
+            document.getElementById('issueSharesBtn').href = `../shares/issue.html?shareholder=${data.id}`;
+
+            // Tab switching
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const tabId = this.dataset.tab;
+
+                    // Update button states
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Show/hide content
+                    document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+                    document.getElementById(`tab-${tabId}`).style.display = 'block';
+                });
+            });
+
+            // Deactivate button
+            document.getElementById('deactivateBtn').addEventListener('click', function () {
+                const modal = new Modal();
+                modal.open({
+                    title: 'Deactivate Shareholder',
+                    content: `
+                        <div class="text-center">
+                            <div class="stat-card-icon" style="width: 64px; height: 64px; margin: 0 auto 16px; background: var(--color-warning-light); color: var(--color-warning);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                    <line x1="12" y1="9" x2="12" y2="13"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                            </div>
+                            <p class="text-secondary">Are you sure you want to deactivate <strong>${data.name}</strong>?</p>
+                            <p class="text-sm text-tertiary mt-2">This action can be reversed later by an administrator.</p>
+                        </div>
+                    `,
+                    footer: `
+                        <button class="btn btn-ghost" onclick="this.closest('.modal-backdrop').remove()">Cancel</button>
+                        <button class="btn btn-warning">Confirm Deactivation</button>
+                    `
+                });
+            });
+
+            // Theme & mobile
+            document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+                document.getElementById('sidebar').classList.add('open');
+                document.getElementById('mobileOverlay').classList.add('visible');
+            });
+            document.getElementById('mobileOverlay')?.addEventListener('click', function () {
+                document.getElementById('sidebar').classList.remove('open');
+                this.classList.remove('visible');
+            });
+        });
+    </script>
+</body>
+
+</html>

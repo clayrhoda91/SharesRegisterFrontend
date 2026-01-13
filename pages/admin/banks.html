@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management - Share Register System</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle" style="color: var(--color-primary);">Super Admin</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <a href="dashboard.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" />
+                                <rect x="14" y="3" width="7" height="7" />
+                                <rect x="3" y="14" width="7" height="7" />
+                                <rect x="14" y="14" width="7" height="7" />
+                            </svg></span><span class="nav-item-text">Dashboard</span></a>
+                    <a href="banks.html" class="nav-item active"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 21h18" />
+                                <path d="M5 21V7l7-4 7 4v14" />
+                            </svg></span><span class="nav-item-text">Banks</span></a>
+                    <a href="branches.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="10" r="3" />
+                                <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
+                            </svg></span><span class="nav-item-text">Branches</span></a>
+                    <a href="lookups.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 3v18M3 12h18" />
+                            </svg></span><span class="nav-item-text">Lookups</span></a>
+                </div>
+            </nav>
+        </aside>
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn"><svg width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg></button>
+                    <nav class="header-breadcrumb"><a href="dashboard.html">Admin</a><span
+                            class="header-breadcrumb-separator">/</span><span>Banks</span></nav>
+                </div>
+                <div class="header-right"><button class="theme-toggle" id="themeToggle"><svg width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg></button></div>
+            </header>
+            <div class="dashboard-content page-transition-enter">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">Bank Management</h2>
+                        <p class="content-subtitle">Manage banks and share allocations</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal()"><svg width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 8v8M8 12h8" />
+                        </svg> Add Bank</button>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Bank Name</th>
+                                    <th>Code</th>
+                                    <th>Total Shares</th>
+                                    <th>Issued</th>
+                                    <th>Available</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="avatar">CB</div>
+                                            <div>
+                                                <div class="font-medium">Community Bank Ltd</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-neutral">CBL</span></td>
+                                    <td class="font-semibold">3,000,000</td>
+                                    <td class="text-success">2,420,000</td>
+                                    <td>580,000</td>
+                                    <td><button class="btn btn-icon btn-ghost btn-sm" onclick="openModal(1)"><svg
+                                                width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                            </svg></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="modal-overlay" id="bankModal">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add Bank</h3><button class="modal-close"
+                    onclick="closeModal()">&times;</button>
+            </div>
+            <form id="bankForm">
+                <div class="modal-body">
+                    <div class="form-group"><label class="form-label required">Bank Name</label><input type="text"
+                            id="bankName" class="form-input" required></div>
+                    <div class="form-row form-row-2">
+                        <div class="form-group"><label class="form-label required">Code</label><input type="text"
+                                id="bankCode" class="form-input" maxlength="10" required></div>
+                        <div class="form-group"><label class="form-label required">Total Shares</label><input
+                                type="number" id="totalShares" class="form-input" min="1" required></div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-ghost"
+                        onclick="closeModal()">Cancel</button><button type="submit"
+                        class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script>
+        function openModal(id) { document.getElementById('modalTitle').textContent = id ? 'Edit Bank' : 'Add Bank'; document.getElementById('bankModal').classList.add('active'); }
+        function closeModal() { document.getElementById('bankModal').classList.remove('active'); }
+        document.getElementById('bankForm').addEventListener('submit', e => { e.preventDefault(); Helpers.showToast('Bank saved', 'success'); closeModal(); });
+        document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => { document.getElementById('sidebar').classList.add('open'); document.getElementById('mobileOverlay').classList.add('visible'); });
+        document.getElementById('mobileOverlay')?.addEventListener('click', function () { document.getElementById('sidebar').classList.remove('open'); this.classList.remove('visible'); });
+    </script>
+</body>
+
+</html>

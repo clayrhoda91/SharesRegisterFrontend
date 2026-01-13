@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dividend Declaration & Distribution - Share Register System">
+    <title>Dividends - Share Register System</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../../wwwroot/css/user-dropdown.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SR</div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle">Banking System</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="../dashboard.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" />
+                                <rect x="14" y="14" width="7" height="7" rx="1" />
+                            </svg></span><span class="nav-item-text">Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Shareholders</div>
+                    <a href="../shareholders/lookup.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg></span><span class="nav-item-text">Lookup</span></a>
+                    <a href="../shareholders/list.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg></span><span class="nav-item-text">All Shareholders</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Share Operations</div>
+                    <a href="issue.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg></span><span class="nav-item-text">Issue Shares</span></a>
+                    <a href="transfer.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                            </svg></span><span class="nav-item-text">Transfer Shares</span></a>
+                    <a href="dividends.html" class="nav-item active"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg></span><span class="nav-item-text">Dividends</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">John Doe</div>
+                        <div class="sidebar-user-role">Teller</div>
+                    </div>
+                    <svg class="sidebar-user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">John Doe</div>
+                            <div class="user-dropdown-email">john.doe@communitybank.gh</div>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>My Profile</a>
+                            <a href="../help.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                                </svg>Help</a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="../teller-login.html" class="user-dropdown-item logout"><svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn"><svg width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg></button>
+                    <nav class="header-breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <span>Dividends</span>
+                    </nav>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle"><svg width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg></button>
+                </div>
+            </header>
+
+            <div class="dashboard-content page-transition-enter">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">Dividend Management</h2>
+                        <p class="content-subtitle">Declare and distribute dividends to shareholders</p>
+                    </div>
+                    <div class="content-actions">
+                        <button class="btn btn-primary" id="declareDividendBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg>
+                            Declare New Dividend
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="grid gap-4 mb-6" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-card-value">GHS 2.5M</div>
+                            <div class="stat-card-label">Total Dividends (YTD)</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-card-value">4</div>
+                            <div class="stat-card-label">Declarations This Year</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-card-value">1,247</div>
+                            <div class="stat-card-label">Eligible Shareholders</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                <polyline points="17 6 23 6 23 12" />
+                            </svg>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="stat-card-value">GHS 0.10</div>
+                            <div class="stat-card-label">Last Dividend Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dividend History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Dividend History</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="table" id="dividendTable">
+                            <thead>
+                                <tr>
+                                    <th>Declaration ID</th>
+                                    <th>Declaration Date</th>
+                                    <th>Record Date</th>
+                                    <th>Payment Date</th>
+                                    <th>Rate/Share</th>
+                                    <th>Total Amount</th>
+                                    <th>Beneficiaries</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dividendTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Declare Dividend Modal -->
+    <div class="modal-backdrop" id="declareModal" style="display: none;">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Declare New Dividend</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="dividendForm">
+                    <div class="form-row form-row-2">
+                        <div class="form-group">
+                            <label class="form-label required" for="declarationDate">Declaration Date</label>
+                            <input type="date" id="declarationDate" name="declarationDate" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required" for="recordDate">Record Date</label>
+                            <input type="date" id="recordDate" name="recordDate" class="form-input" required>
+                            <span class="form-helper">Shareholders on record as of this date are eligible</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row form-row-2">
+                        <div class="form-group">
+                            <label class="form-label required" for="paymentDate">Payment Date</label>
+                            <input type="date" id="paymentDate" name="paymentDate" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required" for="dividendRate">Dividend per Share (GHS)</label>
+                            <input type="number" id="dividendRate" name="dividendRate" class="form-input" step="0.01"
+                                min="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="dividendType">Dividend Type</label>
+                        <select id="dividendType" name="dividendType" class="form-input">
+                            <option value="interim">Interim Dividend</option>
+                            <option value="final">Final Dividend</option>
+                            <option value="special">Special Dividend</option>
+                        </select>
+                    </div>
+
+                    <div class="divider my-4"></div>
+
+                    <!-- Calculation Preview -->
+                    <div class="card card-glass">
+                        <div class="card-body">
+                            <h4 class="font-semibold mb-3">Distribution Preview</h4>
+                            <div class="grid gap-3" style="grid-template-columns: 1fr 1fr;">
+                                <div>
+                                    <div class="text-xs text-tertiary">Total Outstanding Shares</div>
+                                    <div class="font-semibold" id="previewShares">25,000,000</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-tertiary">Eligible Shareholders</div>
+                                    <div class="font-semibold" id="previewShareholders">1,247</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-tertiary">Dividend Rate</div>
+                                    <div class="font-semibold" id="previewRate">GHS 0.00</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-tertiary">Total Distribution</div>
+                                    <div class="text-xl font-bold text-brand" id="previewTotal">GHS 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-4">
+                        <div class="alert-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 16v-4" />
+                                <path d="M12 8h.01" />
+                            </svg>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-message">This action will create a dividend declaration. Actual payment
+                                processing will be handled by the finance department.</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="declareDividend()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    Declare Dividend
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Distribution Modal -->
+    <div class="modal-backdrop" id="distributionModal" style="display: none;">
+        <div class="modal" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="distributionTitle">Distribution Details</h3>
+                <button class="modal-close" onclick="closeDistributionModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="grid gap-4 mb-4" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="text-center p-3"
+                        style="background: var(--color-gray-50); border-radius: var(--radius-lg);">
+                        <div class="text-2xl font-bold text-brand" id="distTotal">GHS 625,000.00</div>
+                        <div class="text-xs text-tertiary">Total Distributed</div>
+                    </div>
+                    <div class="text-center p-3"
+                        style="background: var(--color-gray-50); border-radius: var(--radius-lg);">
+                        <div class="text-2xl font-bold" id="distBeneficiaries">1,247</div>
+                        <div class="text-xs text-tertiary">Beneficiaries</div>
+                    </div>
+                    <div class="text-center p-3"
+                        style="background: var(--color-gray-50); border-radius: var(--radius-lg);">
+                        <div class="text-2xl font-bold" id="distRate">GHS 0.10</div>
+                        <div class="text-xs text-tertiary">Per Share</div>
+                    </div>
+                </div>
+
+                <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Shareholder</th>
+                                <th>Shares Held</th>
+                                <th>Dividend Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="distributionTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="exportDistribution()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Export to CSV
+                </button>
+                <button type="button" class="btn btn-ghost" onclick="closeDistributionModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script src="../../wwwroot/js/components/user-dropdown.js"></script>
+    <script>
+        // Sample dividend history data
+        const dividendHistory = [
+            { id: 'DIV-2024-004', declarationDate: '2024-12-01', recordDate: '2024-12-15', paymentDate: '2024-12-20', rate: 0.10, totalAmount: 625000, beneficiaries: 1247, status: 'Paid', type: 'interim' },
+            { id: 'DIV-2024-003', declarationDate: '2024-09-01', recordDate: '2024-09-15', paymentDate: '2024-09-20', rate: 0.08, totalAmount: 500000, beneficiaries: 1235, status: 'Paid', type: 'interim' },
+            { id: 'DIV-2024-002', declarationDate: '2024-06-01', recordDate: '2024-06-15', paymentDate: '2024-06-20', rate: 0.12, totalAmount: 750000, beneficiaries: 1220, status: 'Paid', type: 'final' },
+            { id: 'DIV-2024-001', declarationDate: '2024-03-01', recordDate: '2024-03-15', paymentDate: '2024-03-20', rate: 0.10, totalAmount: 625000, beneficiaries: 1200, status: 'Paid', type: 'interim' }
+        ];
+
+        // Sample shareholder distribution for modal
+        const sampleDistribution = [
+            { name: 'Acme Corporation Ltd', shares: 245000, amount: 24500.00, status: 'Paid' },
+            { name: 'Kwame Asante', shares: 182500, amount: 18250.00, status: 'Paid' },
+            { name: 'Ghana Holdings PLC', shares: 156800, amount: 15680.00, status: 'Paid' },
+            { name: 'Volta River Authority', shares: 320000, amount: 32000.00, status: 'Paid' },
+            { name: 'Ama Mensah', shares: 124200, amount: 12420.00, status: 'Paid' },
+            { name: 'Prime Trust Investment', shares: 98450, amount: 9845.00, status: 'Paid' },
+            { name: 'Kofi Owusu', shares: 75000, amount: 7500.00, status: 'Paid' },
+            { name: 'Golden Star Resources', shares: 198500, amount: 19850.00, status: 'Paid' }
+        ];
+
+        const TOTAL_SHARES = 25000000;
+        const TOTAL_SHAREHOLDERS = 1247;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderDividendTable();
+            setupEventListeners();
+
+            // Set default dates
+            const today = new Date();
+            document.getElementById('declarationDate').valueAsDate = today;
+
+            const recordDate = new Date(today);
+            recordDate.setDate(recordDate.getDate() + 14);
+            document.getElementById('recordDate').valueAsDate = recordDate;
+
+            const paymentDate = new Date(recordDate);
+            paymentDate.setDate(paymentDate.getDate() + 5);
+            document.getElementById('paymentDate').valueAsDate = paymentDate;
+        });
+
+        function setupEventListeners() {
+            // Declare dividend button
+            document.getElementById('declareDividendBtn').addEventListener('click', openModal);
+
+            // Rate input change
+            document.getElementById('dividendRate').addEventListener('input', updatePreview);
+
+            // Theme toggle
+            document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+
+            // Mobile menu
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+                document.getElementById('sidebar').classList.add('open');
+                document.getElementById('mobileOverlay').classList.add('visible');
+            });
+            document.getElementById('mobileOverlay')?.addEventListener('click', function () {
+                document.getElementById('sidebar').classList.remove('open');
+                this.classList.remove('visible');
+            });
+        }
+
+        function renderDividendTable() {
+            const tbody = document.getElementById('dividendTableBody');
+            tbody.innerHTML = dividendHistory.map(div => `
+                <tr>
+                    <td class="font-medium">${div.id}</td>
+                    <td>${Helpers.formatDate(div.declarationDate)}</td>
+                    <td>${Helpers.formatDate(div.recordDate)}</td>
+                    <td>${Helpers.formatDate(div.paymentDate)}</td>
+                    <td class="font-semibold">GHS ${div.rate.toFixed(2)}</td>
+                    <td class="font-semibold">GHS ${Helpers.formatNumber(div.totalAmount, 2)}</td>
+                    <td>${Helpers.formatNumber(div.beneficiaries)}</td>
+                    <td><span class="badge ${div.status === 'Paid' ? 'badge-success' : div.status === 'Processing' ? 'badge-warning' : 'badge-info'}">${div.status}</span></td>
+                    <td>
+                        <div class="flex gap-1">
+                            <button class="btn btn-icon btn-ghost btn-sm" title="View Distribution" onclick="viewDistribution('${div.id}')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                            <button class="btn btn-icon btn-ghost btn-sm" title="Download Report" onclick="downloadReport('${div.id}')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openModal() {
+            document.getElementById('dividendForm').reset();
+            updatePreview();
+            document.getElementById('declareModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('declareModal').style.display = 'none';
+        }
+
+        function updatePreview() {
+            const rate = parseFloat(document.getElementById('dividendRate').value) || 0;
+            const total = TOTAL_SHARES * rate;
+
+            document.getElementById('previewShares').textContent = Helpers.formatNumber(TOTAL_SHARES);
+            document.getElementById('previewShareholders').textContent = Helpers.formatNumber(TOTAL_SHAREHOLDERS);
+            document.getElementById('previewRate').textContent = `GHS ${rate.toFixed(2)}`;
+            document.getElementById('previewTotal').textContent = `GHS ${Helpers.formatNumber(total, 2)}`;
+        }
+
+        function declareDividend() {
+            const form = document.getElementById('dividendForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const rate = parseFloat(document.getElementById('dividendRate').value);
+            const total = TOTAL_SHARES * rate;
+
+            // Add to history (in production, this would be an API call)
+            const newDiv = {
+                id: `DIV-2024-${String(dividendHistory.length + 1).padStart(3, '0')}`,
+                declarationDate: document.getElementById('declarationDate').value,
+                recordDate: document.getElementById('recordDate').value,
+                paymentDate: document.getElementById('paymentDate').value,
+                rate: rate,
+                totalAmount: total,
+                beneficiaries: TOTAL_SHAREHOLDERS,
+                status: 'Declared',
+                type: document.getElementById('dividendType').value
+            };
+
+            dividendHistory.unshift(newDiv);
+            renderDividendTable();
+            closeModal();
+            showToast('Dividend declared successfully!');
+        }
+
+        function viewDistribution(divId) {
+            const div = dividendHistory.find(d => d.id === divId);
+            if (!div) return;
+
+            document.getElementById('distributionTitle').textContent = `Distribution Details - ${divId}`;
+            document.getElementById('distTotal').textContent = `GHS ${Helpers.formatNumber(div.totalAmount, 2)}`;
+            document.getElementById('distBeneficiaries').textContent = Helpers.formatNumber(div.beneficiaries);
+            document.getElementById('distRate').textContent = `GHS ${div.rate.toFixed(2)}`;
+
+            // Populate distribution table
+            const tbody = document.getElementById('distributionTableBody');
+            tbody.innerHTML = sampleDistribution.map(s => `
+                <tr>
+                    <td class="font-medium">${s.name}</td>
+                    <td>${Helpers.formatNumber(s.shares)}</td>
+                    <td class="font-semibold">GHS ${Helpers.formatNumber(s.amount, 2)}</td>
+                    <td><span class="badge badge-success">${s.status}</span></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('distributionModal').style.display = 'flex';
+        }
+
+        function closeDistributionModal() {
+            document.getElementById('distributionModal').style.display = 'none';
+        }
+
+        function downloadReport(divId) {
+            showToast(`Downloading report for ${divId}...`);
+        }
+
+        function exportDistribution() {
+            showToast('Exporting distribution to CSV...');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: var(--color-success); color: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 9999;';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+    </script>
+</body>
+
+</html>

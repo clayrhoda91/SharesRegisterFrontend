@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create Individual Shareholder - Share Register System">
+    <title>Create Individual Shareholder - Share Register System</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../../wwwroot/css/user-dropdown.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SR</div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle">Banking System</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="../dashboard.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" />
+                                <rect x="14" y="14" width="7" height="7" rx="1" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Shareholders</div>
+                    <a href="lookup.html" class="nav-item active">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">Add Shareholder</span>
+                    </a>
+                    <a href="list.html" class="nav-item">
+                        <span class="nav-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg>
+                        </span>
+                        <span class="nav-item-text">All Shareholders</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">John Doe</div>
+                        <div class="sidebar-user-role">Teller</div>
+                    </div>
+                    <svg class="sidebar-user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">John Doe</div>
+                            <div class="user-dropdown-email">john.doe@communitybank.gh</div>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>My Profile</a>
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>Settings</a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="../teller-login.html" class="user-dropdown-item logout"><svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Overlay -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn" aria-label="Open menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg>
+                    </button>
+                    <nav class="header-breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <a href="lookup.html">Shareholders</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <span>Create Individual</span>
+                    </nav>
+                </div>
+
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="dashboard-content page-transition-enter" id="main-content">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">Create Individual Shareholder</h2>
+                        <p class="content-subtitle">Complete the form below to register a new individual shareholder</p>
+                    </div>
+                </div>
+
+                <!-- Progressive Form -->
+                <div class="card">
+                    <div class="card-body">
+                        <form id="individualForm" class="form-wizard" data-progressive-form>
+                            <!-- Step Indicator -->
+                            <div class="steps-indicator">
+                                <div class="step-item active" data-step-index="0">
+                                    <div class="step-number">1</div>
+                                    <span class="step-label">Personal Info</span>
+                                </div>
+                                <div class="step-item" data-step-index="1">
+                                    <div class="step-number">2</div>
+                                    <span class="step-label">Contact Details</span>
+                                </div>
+                                <div class="step-item" data-step-index="2">
+                                    <div class="step-number">3</div>
+                                    <span class="step-label">Identification</span>
+                                </div>
+                                <div class="step-item" data-step-index="3">
+                                    <div class="step-number">4</div>
+                                    <span class="step-label">Review</span>
+                                </div>
+                            </div>
+
+                            <!-- Form Steps Container -->
+                            <div class="form-steps-container">
+                                <!-- Step 1: Personal Information -->
+                                <div class="form-step active" data-form-step data-step-label="Personal Info">
+                                    <h3 class="form-step-title">Personal Information</h3>
+                                    <p class="form-step-description">Enter the shareholder's basic personal details</p>
+
+                                    <div class="form-row form-row-2">
+                                        <div class="form-group">
+                                            <label class="form-label required" for="firstName">First Name</label>
+                                            <!-- Razor: asp-for="Shareholder.FirstName" -->
+                                            <input type="text" id="firstName" name="firstName" class="form-input"
+                                                required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="middleName">Middle Name</label>
+                                            <input type="text" id="middleName" name="middleName" class="form-input">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row form-row-2">
+                                        <div class="form-group">
+                                            <label class="form-label required" for="lastName">Last Name</label>
+                                            <input type="text" id="lastName" name="lastName" class="form-input"
+                                                required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required" for="dateOfBirth">Date of Birth</label>
+                                            <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-input"
+                                                required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row form-row-2">
+                                        <div class="form-group">
+                                            <label class="form-label required" for="gender">Gender</label>
+                                            <!-- Razor: asp-items="@Model.Genders" -->
+                                            <select id="gender" name="gender" class="form-input form-select"
+                                                data-searchable-dropdown required>
+                                                <option value="">Select gender...</option>
+                                                <option value="1">Male</option>
+                                                <option value="2">Female</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required" for="nationality">Nationality</label>
+                                            <!-- Razor: asp-items="@Model.Nationalities" -->
+                                            <select id="nationality" name="nationality" class="form-input form-select"
+                                                data-searchable-dropdown required>
+                                                <option value="">Select nationality...</option>
+                                                <option value="1">Ghanaian</option>
+                                                <option value="2">Nigerian</option>
+                                                <option value="3">British</option>
+                                                <option value="4">American</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="profession">Profession/Occupation</label>
+                                        <input type="text" id="profession" name="profession" class="form-input">
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Contact Details -->
+                                <div class="form-step" data-form-step data-step-label="Contact Details">
+                                    <h3 class="form-step-title">Contact Details</h3>
+                                    <p class="form-step-description">Provide contact information for the shareholder</p>
+
+                                    <div class="form-row form-row-2">
+                                        <div class="form-group">
+                                            <label class="form-label required" for="phone">Phone Number</label>
+                                            <input type="tel" id="phone" name="phone" class="form-input"
+                                                placeholder="+233 XX XXX XXXX" data-validate="phone" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="altPhone">Alternative Phone</label>
+                                            <input type="tel" id="altPhone" name="altPhone" class="form-input"
+                                                placeholder="+233 XX XXX XXXX">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="email">Email Address</label>
+                                        <input type="email" id="email" name="email" class="form-input"
+                                            placeholder="example@email.com">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label required" for="postalAddress">Postal Address</label>
+                                        <textarea id="postalAddress" name="postalAddress"
+                                            class="form-input form-textarea" rows="2" required></textarea>
+                                    </div>
+
+                                    <div class="form-row form-row-2">
+                                        <div class="form-group">
+                                            <label class="form-label required" for="residentialAddress">Residential
+                                                Address</label>
+                                            <textarea id="residentialAddress" name="residentialAddress"
+                                                class="form-input form-textarea" rows="2" required></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="digitalAddress">Digital Address (GPS)</label>
+                                            <input type="text" id="digitalAddress" name="digitalAddress"
+                                                class="form-input" placeholder="e.g. GA-123-4567">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label required" for="location">Location/Region</label>
+                                        <!-- Razor: asp-items="@Model.Locations" -->
+                                        <select id="location" name="location" class="form-input form-select"
+                                            data-searchable-dropdown required>
+                                            <option value="">Select location...</option>
+                                            <option value="1">Greater Accra</option>
+                                            <option value="2">Ashanti</option>
+                                            <option value="3">Central</option>
+                                            <option value="4">Western</option>
+                                            <option value="5">Eastern</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: Identification -->
+                                <div class="form-step" data-form-step data-step-label="Identification">
+                                    <h3 class="form-step-title">Identification Details</h3>
+                                    <p class="form-step-description">Enter identification documents information</p>
+
+                                    <div class="form-row form-row-2">
+                                        <div class="form-group">
+                                            <label class="form-label required" for="idType">ID Card Type</label>
+                                            <!-- Razor: asp-items="@Model.IdCardTypes" -->
+                                            <select id="idType" name="idType" class="form-input form-select"
+                                                data-searchable-dropdown required>
+                                                <option value="">Select ID type...</option>
+                                                <option value="1">Ghana Card</option>
+                                                <option value="2">Passport</option>
+                                                <option value="3">Voter's ID</option>
+                                                <option value="4">Driver's License</option>
+                                                <option value="5">NHIS Card</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label required" for="idNumber">ID Card Number</label>
+                                            <input type="text" id="idNumber" name="idNumber" class="form-input"
+                                                placeholder="e.g. GHA-123456789-0" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row form-row-2">
+                                        <div class="form-group">
+                                            <label class="form-label" for="idIssueDate">Issue Date</label>
+                                            <input type="date" id="idIssueDate" name="idIssueDate" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="idExpiryDate">Expiry Date</label>
+                                            <input type="date" id="idExpiryDate" name="idExpiryDate" class="form-input">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label required" for="tin">Tax Identification Number
+                                            (TIN)</label>
+                                        <input type="text" id="tin" name="tin" class="form-input"
+                                            placeholder="e.g. C0012345678" required>
+                                        <span class="form-helper">Enter your Ghana Revenue Authority TIN</span>
+                                    </div>
+
+                                    <!-- Note: Business Registration is disabled for Individual -->
+                                    <div class="field-disabled-notice">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2"
+                                            style="display: inline; vertical-align: middle;">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <line x1="12" y1="8" x2="12" y2="12" />
+                                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                                        </svg>
+                                        Business Registration Number is not required for individual shareholders
+                                    </div>
+                                </div>
+
+                                <!-- Step 4: Review -->
+                                <div class="form-step" data-form-step data-step-type="review" data-step-label="Review">
+                                    <h3 class="form-step-title">Review & Submit</h3>
+                                    <p class="form-step-description">Please review all information before submitting
+                                    </p>
+
+                                    <div class="review-section">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <div class="review-section-title">Personal Information</div>
+                                            <button type="button" class="review-edit-btn"
+                                                data-edit-step="0">Edit</button>
+                                        </div>
+                                        <div class="review-grid">
+                                            <div class="review-item">
+                                                <div class="review-label">Full Name</div>
+                                                <div class="review-value" data-review-field="fullName">-</div>
+                                            </div>
+                                            <div class="review-item">
+                                                <div class="review-label">Date of Birth</div>
+                                                <div class="review-value" data-review-field="dateOfBirth">-</div>
+                                            </div>
+                                            <div class="review-item">
+                                                <div class="review-label">Gender</div>
+                                                <div class="review-value" data-review-field="gender">-</div>
+                                            </div>
+                                            <div class="review-item">
+                                                <div class="review-label">Nationality</div>
+                                                <div class="review-value" data-review-field="nationality">-</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="review-section">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <div class="review-section-title">Contact Details</div>
+                                            <button type="button" class="review-edit-btn"
+                                                data-edit-step="1">Edit</button>
+                                        </div>
+                                        <div class="review-grid">
+                                            <div class="review-item">
+                                                <div class="review-label">Phone</div>
+                                                <div class="review-value" data-review-field="phone">-</div>
+                                            </div>
+                                            <div class="review-item">
+                                                <div class="review-label">Email</div>
+                                                <div class="review-value" data-review-field="email">-</div>
+                                            </div>
+                                            <div class="review-item">
+                                                <div class="review-label">Location</div>
+                                                <div class="review-value" data-review-field="location">-</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="review-section">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <div class="review-section-title">Identification</div>
+                                            <button type="button" class="review-edit-btn"
+                                                data-edit-step="2">Edit</button>
+                                        </div>
+                                        <div class="review-grid">
+                                            <div class="review-item">
+                                                <div class="review-label">ID Type</div>
+                                                <div class="review-value" data-review-field="idType">-</div>
+                                            </div>
+                                            <div class="review-item">
+                                                <div class="review-label">ID Number</div>
+                                                <div class="review-value" data-review-field="idNumber">-</div>
+                                            </div>
+                                            <div class="review-item">
+                                                <div class="review-label">TIN</div>
+                                                <div class="review-value" data-review-field="tin">-</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="alert alert-info mt-5">
+                                        <div class="alert-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <circle cx="12" cy="12" r="10" />
+                                                <path d="M12 16v-4" />
+                                                <path d="M12 8h.01" />
+                                            </svg>
+                                        </div>
+                                        <div class="alert-content">
+                                            <div class="alert-message">By submitting this form, you confirm that all
+                                                information provided is accurate and complete.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Navigation -->
+                            <div class="form-navigation">
+                                <div class="form-navigation-left">
+                                    <button type="button" class="btn btn-secondary btn-prev" data-action="prev"
+                                        style="display: none;">
+                                        Back
+                                    </button>
+                                </div>
+                                <div class="form-navigation-right">
+                                    <button type="button" class="btn btn-ghost"
+                                        onclick="window.location.href='lookup.html'">
+                                        Cancel
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-next" data-action="next">
+                                        Continue
+                                    </button>
+                                    <button type="submit" class="btn btn-primary btn-submit" data-action="submit"
+                                        style="display: none;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                        Create Shareholder
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script src="../../wwwroot/js/components/progressive-form.js"></script>
+    <script src="../../wwwroot/js/components/searchable-dropdown.js"></script>
+    <script src="../../wwwroot/js/components/modal.js"></script>
+    <script src="../../wwwroot/js/components/user-dropdown.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize progressive form
+            const form = new ProgressiveForm('#individualForm', {
+                storageKey: 'individual_shareholder_form',
+                onStepChange: function (currentStep, prevStep, instance) {
+                    // Update review step data when reaching it
+                    if (currentStep === 3) {
+                        updateReviewData(instance);
+                    }
+                },
+                onSubmit: async function (data, instance) {
+                    // Show loading state
+                    const submitBtn = document.querySelector('.btn-submit');
+                    submitBtn.innerHTML = '<span class="spinner spinner-sm"></span> Creating...';
+                    submitBtn.disabled = true;
+
+                    // Simulate API call
+                    // Razor: This would be handled by form post to PageModel
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+
+                    // Show success modal
+                    const modal = new Modal();
+                    modal.open({
+                        title: 'Shareholder Registered Successfully',
+                        content: `
+                            <div class="text-center">
+                                <div class="stat-card-icon" style="width: 64px; height: 64px; margin: 0 auto 16px; background: var(--color-success-light); color: var(--color-success);">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Shareholder Registered!</h3>
+                                <p class="text-secondary">The individual shareholder has been successfully added to the system.</p>
+                                <p class="text-sm text-tertiary mt-2 mb-4">Shareholder ID: <strong>SH-2024-001247</strong></p>
+                                <div style="background: var(--color-primary-50); border: 1px solid var(--color-primary); border-radius: 8px; padding: 12px; text-align: left;">
+                                    <p class="font-medium text-brand mb-1">Will this shareholder be purchasing shares now?</p>
+                                    <p class="text-xs text-secondary">If yes, proceed to issue shares. Otherwise, shares can be purchased any time later.</p>
+                                </div>
+                            </div>
+                        `,
+                        footer: `
+                            <a href="list.html" class="btn btn-ghost">Not Now</a>
+                            <a href="../shares/issue.html?shareholder=SH-2024-001247" class="btn btn-primary">Yes, Issue Shares</a>
+                        `
+                    });
+                }
+            });
+
+
+            function updateReviewData(instance) {
+                try {
+                    // Read directly from DOM to ensure freshness
+                    const getVal = (id) => {
+                        const el = document.getElementById(id);
+                        return el ? el.value : '';
+                    };
+
+                    // Full name
+                    const firstName = getVal('firstName');
+                    const middleName = getVal('middleName');
+                    const lastName = getVal('lastName');
+                    const fullName = [firstName, middleName, lastName].filter(Boolean).join(' ');
+                    setReviewValue('fullName', fullName);
+
+                    // Date of Birth
+                    const dob = getVal('dateOfBirth');
+                    setReviewValue('dateOfBirth', dob ? Helpers.formatDate(dob) : '-');
+
+                    // Selects
+                    setReviewValue('gender', getSelectLabel('gender'));
+                    setReviewValue('nationality', getSelectLabel('nationality'));
+                    setReviewValue('location', getSelectLabel('location'));
+                    setReviewValue('idType', getSelectLabel('idType'));
+
+                    // Contacts
+                    setReviewValue('phone', getVal('phone'));
+                    setReviewValue('email', getVal('email'));
+
+                    // ID
+                    setReviewValue('idNumber', getVal('idNumber'));
+                    setReviewValue('tin', getVal('tin'));
+
+                } catch (e) {
+                    console.error('Error updating review data:', e);
+                }
+            }
+
+            function setReviewValue(field, value) {
+                try {
+                    const el = document.querySelector(`[data-review-field="${field}"]`);
+                    if (el) {
+                        const displayValue = value || '-';
+                        el.textContent = displayValue;
+                        el.classList.toggle('empty', displayValue === '-');
+                    }
+                } catch (e) {
+                    console.error(`Error setting review value for ${field}:`, e);
+                }
+            }
+
+            function getSelectLabel(selectId) {
+                try {
+                    const select = document.getElementById(selectId);
+                    if (!select) return '-';
+
+                    // First try to find option by value (most robust)
+                    const value = select.value;
+                    if (value) {
+                        const option = Array.from(select.options).find(opt => opt.value === value);
+                        if (option) return option.text;
+                    }
+
+                    // Fallback to selectedIndex
+                    if (select.selectedIndex >= 0 && select.options[select.selectedIndex]) {
+                        return select.options[select.selectedIndex].text;
+                    }
+                } catch (e) {
+                    console.error(`Error getting label for ${selectId}:`, e);
+                }
+                return '-';
+            }
+
+            // Edit step buttons
+            document.querySelectorAll('[data-edit-step]').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const stepIndex = parseInt(this.dataset.editStep);
+                    form.goToStep(stepIndex, 'backward');
+                });
+            });
+
+            // Theme toggle
+            document.getElementById('themeToggle')?.addEventListener('click', function () {
+                Helpers.theme.toggle();
+            });
+
+            // Mobile menu
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', function () {
+                document.getElementById('sidebar').classList.add('open');
+                document.getElementById('mobileOverlay').classList.add('visible');
+            });
+
+            document.getElementById('mobileOverlay')?.addEventListener('click', function () {
+                document.getElementById('sidebar').classList.remove('open');
+                this.classList.remove('visible');
+            });
+        });
+    </script>
+</body>
+
+</html>

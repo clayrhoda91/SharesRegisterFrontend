@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Admin Portal</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar admin-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle" style="color: var(--color-primary);">Super Admin</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Overview</div><a href="dashboard.html" class="nav-item"><span
+                            class="nav-item-icon">📊</span><span class="nav-item-text">Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Bank Management</div><a href="banks.html" class="nav-item"><span
+                            class="nav-item-icon">🏦</span><span class="nav-item-text">Banks</span></a><a
+                        href="branches.html" class="nav-item"><span class="nav-item-icon">📍</span><span
+                            class="nav-item-text">Branches</span></a><a href="shares-allocation.html"
+                        class="nav-item"><span class="nav-item-icon">📦</span><span class="nav-item-text">Share
+                            Allocation</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Lookup Tables</div><a href="lookups.html" class="nav-item"><span
+                            class="nav-item-icon">📋</span><span class="nav-item-text">Manage Lookups</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Users & Access</div><a href="users.html"
+                        class="nav-item active"><span class="nav-item-icon">👥</span><span class="nav-item-text">User
+                            Management</span></a><a href="settings.html" class="nav-item"><span
+                            class="nav-item-icon">⚙️</span><span class="nav-item-text">Settings</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">SA
+                    </div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">System Admin</div>
+                        <div class="sidebar-user-role" style="color: var(--color-primary);">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left"><button class="btn-icon btn-ghost" id="mobileMenuBtn">☰</button>
+                    <h1 class="header-title">User Management</h1>
+                </div>
+                <div class="header-right"><button class="theme-toggle" id="themeToggle">🌙</button><a
+                        href="../admin-login.html" class="btn btn-ghost btn-sm">Logout</a></div>
+            </header>
+            <div class="dashboard-content page-transition-enter">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">System Users</h2>
+                        <p class="content-subtitle">Manage tellers and administrative users</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal()">+ Add User</button>
+                </div>
+                <div class="stats-grid mb-6">
+                    <div class="stat-card card-hover shine-effect">
+                        <div class="stat-card-value">12</div>
+                        <div class="stat-card-label">Total Users</div>
+                    </div>
+                    <div class="stat-card card-hover shine-effect">
+                        <div class="stat-card-value">10</div>
+                        <div class="stat-card-label">Active Users</div>
+                    </div>
+                    <div class="stat-card card-hover shine-effect">
+                        <div class="stat-card-value">2</div>
+                        <div class="stat-card-label">Admins</div>
+                    </div>
+                    <div class="stat-card card-hover shine-effect">
+                        <div class="stat-card-value">2</div>
+                        <div class="stat-card-label">Inactive</div>
+                    </div>
+                </div>
+                <div class="card mb-6">
+                    <div class="card-body flex gap-4 items-center flex-wrap">
+                        <input type="text" class="form-input" placeholder="Search users..."
+                            style="flex:1;min-width:200px;">
+                        <select class="form-input form-select" style="width:auto;">
+                            <option value="">All Roles</option>
+                            <option>Super Admin</option>
+                            <option>Teller</option>
+                        </select>
+                        <select class="form-input form-select" style="width:auto;">
+                            <option value="">All Status</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Staff ID</th>
+                                        <th>Role</th>
+                                        <th>Branch</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-3">
+                                                <div class="avatar">SA</div>
+                                                <div>
+                                                    <div class="font-medium">System Admin</div>
+                                                    <div class="text-sm text-tertiary">admin@bank.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>ADM001</td>
+                                        <td><span class="badge badge-primary">Super Admin</span></td>
+                                        <td>Head Office</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td><button class="btn btn-ghost btn-sm" onclick="openModal(1)">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-3">
+                                                <div class="avatar">JD</div>
+                                                <div>
+                                                    <div class="font-medium">John Doe</div>
+                                                    <div class="text-sm text-tertiary">john.doe@bank.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>TLR001</td>
+                                        <td><span class="badge badge-info">Teller</span></td>
+                                        <td>Head Office</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td><button class="btn btn-ghost btn-sm" onclick="openModal(2)">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-3">
+                                                <div class="avatar">JS</div>
+                                                <div>
+                                                    <div class="font-medium">Jane Smith</div>
+                                                    <div class="text-sm text-tertiary">jane.smith@bank.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>TLR002</td>
+                                        <td><span class="badge badge-info">Teller</span></td>
+                                        <td>Accra Mall</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td><button class="btn btn-ghost btn-sm" onclick="openModal(3)">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-3">
+                                                <div class="avatar">KA</div>
+                                                <div>
+                                                    <div class="font-medium">Kwame Asante</div>
+                                                    <div class="text-sm text-tertiary">kwame@bank.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>TLR003</td>
+                                        <td><span class="badge badge-info">Teller</span></td>
+                                        <td>Kumasi</td>
+                                        <td><span class="badge badge-neutral">Inactive</span></td>
+                                        <td><button class="btn btn-ghost btn-sm" onclick="openModal(4)">Edit</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <div class="text-sm text-tertiary">Showing 1-4 of 12</div>
+                            <div class="pagination"><button class="pagination-btn active">1</button><button
+                                    class="pagination-btn">2</button><button class="pagination-btn">3</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="modal-overlay" id="userModal">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add User</h3><button class="modal-close"
+                    onclick="closeModal()">&times;</button>
+            </div>
+            <form id="userForm">
+                <div class="modal-body">
+                    <div class="form-row form-row-2">
+                        <div class="form-group"><label class="form-label required">First Name</label><input type="text"
+                                class="form-input" required></div>
+                        <div class="form-group"><label class="form-label required">Last Name</label><input type="text"
+                                class="form-input" required></div>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <div class="form-group"><label class="form-label required">Email</label><input type="email"
+                                class="form-input" required></div>
+                        <div class="form-group"><label class="form-label required">Staff ID</label><input type="text"
+                                class="form-input" required></div>
+                    </div>
+                    <div class="form-row form-row-2">
+                        <div class="form-group"><label class="form-label required">Role</label><select
+                                class="form-input form-select" required>
+                                <option>Teller</option>
+                                <option>Super Admin</option>
+                            </select></div>
+                        <div class="form-group"><label class="form-label required">Branch</label><select
+                                class="form-input form-select" required>
+                                <option>Head Office</option>
+                                <option>Accra Mall</option>
+                                <option>Kumasi</option>
+                                <option>Takoradi</option>
+                            </select></div>
+                    </div>
+                    <div class="form-group"><label class="form-label required">Username</label><input type="text"
+                            class="form-input" required></div>
+                    <div class="form-group" id="pwdGrp"><label class="form-label required">Temp Password</label><input
+                            type="password" class="form-input" required></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-ghost"
+                        onclick="closeModal()">Cancel</button><button type="submit"
+                        class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script>
+        function openModal(id) { document.getElementById('modalTitle').textContent = id ? 'Edit User' : 'Add User'; document.getElementById('pwdGrp').style.display = id ? 'none' : 'block'; document.getElementById('userModal').classList.add('active'); }
+        function closeModal() { document.getElementById('userModal').classList.remove('active'); }
+        document.getElementById('userForm').addEventListener('submit', e => { e.preventDefault(); Helpers.showToast('User saved', 'success'); closeModal(); });
+        document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => { document.getElementById('sidebar').classList.add('open'); document.getElementById('mobileOverlay').classList.add('visible'); });
+        document.getElementById('mobileOverlay')?.addEventListener('click', function () { document.getElementById('sidebar').classList.remove('open'); this.classList.remove('visible'); });
+    </script>
+</body>
+
+</html>

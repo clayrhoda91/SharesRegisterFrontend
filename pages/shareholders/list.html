@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="All Shareholders - Share Register System">
+    <title>Shareholders List - Share Register System</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../../wwwroot/css/user-dropdown.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SR</div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle">Banking System</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="../dashboard.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" />
+                                <rect x="14" y="14" width="7" height="7" rx="1" />
+                            </svg></span><span class="nav-item-text">Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Shareholders</div>
+                    <a href="lookup.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg></span><span class="nav-item-text">Lookup</span></a>
+                    <a href="list.html" class="nav-item active"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg></span><span class="nav-item-text">All Shareholders</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Share Operations</div>
+                    <a href="../shares/issue.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg></span><span class="nav-item-text">Issue Shares</span></a>
+                    <a href="../shares/transfer.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                            </svg></span><span class="nav-item-text">Transfer Shares</span></a>
+                    <a href="../shares/dividends.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg></span><span class="nav-item-text">Dividends</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Support</div>
+                    <a href="../help.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg></span><span class="nav-item-text">Help & Support</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">John Doe</div>
+                        <div class="sidebar-user-role">Teller</div>
+                    </div>
+                    <svg class="sidebar-user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">John Doe</div>
+                            <div class="user-dropdown-email">john.doe@communitybank.gh</div>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>My Profile</a>
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>Settings</a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="../teller-login.html" class="user-dropdown-item logout"><svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn"><svg width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg></button>
+                    <nav class="header-breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <span>All Shareholders</span>
+                    </nav>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle"><svg width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg></button>
+                </div>
+            </header>
+
+            <div class="dashboard-content page-transition-enter">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">All Shareholders</h2>
+                        <p class="content-subtitle"><span id="totalCount">1,247</span> registered shareholders</p>
+                    </div>
+                    <div class="content-actions">
+                        <div class="flex gap-2">
+                            <button class="btn btn-secondary" onclick="exportTable('csv')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                                CSV
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportTable('excel')">Excel</button>
+                            <button class="btn btn-secondary" onclick="exportTable('pdf')">PDF</button>
+                        </div>
+                        <a href="create-individual.html" class="btn btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg>
+                            Add Shareholder
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <!-- Filters -->
+                    <div class="card-body" style="border-bottom: 1px solid var(--border-light);">
+                        <div class="grid gap-4" style="grid-template-columns: 2fr 1fr 1fr auto;">
+                            <div>
+                                <label class="form-label text-xs">Search</label>
+                                <input type="text" id="searchInput" class="form-input" placeholder="Name, ID, phone...">
+                            </div>
+                            <div>
+                                <label class="form-label text-xs">Type</label>
+                                <select id="typeFilter" class="form-input">
+                                    <option value="">All Types</option>
+                                    <option value="Individual">Individual</option>
+                                    <option value="Corporate">Corporate</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label text-xs">Status</label>
+                                <select id="statusFilter" class="form-input">
+                                    <option value="">All Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; align-items: flex-end;">
+                                <button class="btn btn-ghost" id="clearFilters">Clear Filters</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-container">
+                        <table class="table" id="shareholdersTable">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="name">Name <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="type">Type <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="id">ID Number <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="shares">Total Shares <span
+                                            class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="date">Registered <span class="sort-icon">↕</span>
+                                    </th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="card-footer flex justify-between items-center">
+                        <div class="text-sm text-secondary" id="paginationInfo">Showing 1-5 of 1,247 shareholders</div>
+                        <div class="pagination" id="pagination">
+                            <button class="pagination-btn" id="prevPage" disabled>←</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <span class="text-secondary">...</span>
+                            <button class="pagination-btn">125</button>
+                            <button class="pagination-btn" id="nextPage">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script src="../../wwwroot/js/components/user-dropdown.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Sample data
+            const shareholders = [
+                { id: 'CS123456789', name: 'Acme Corporation Ltd', email: 'acme@corp.com', type: 'Corporate', shares: 245000, date: '2020-01-12', status: 'Active', initials: 'AC' },
+                { id: 'GHA-123456789-0', name: 'Kwame Asante', email: '+233 24 123 4567', type: 'Individual', shares: 182500, date: '2019-03-05', status: 'Active', initials: 'KA' },
+                { id: 'CS987654321', name: 'Ghana Holdings PLC', email: 'info@ghholdings.com', type: 'Corporate', shares: 156800, date: '2018-06-22', status: 'Active', initials: 'GH' },
+                { id: 'GHA-987654321-0', name: 'Ama Mensah', email: '+233 20 987 6543', type: 'Individual', shares: 124200, date: '2021-09-14', status: 'Active', initials: 'AM' },
+                { id: 'CS456789123', name: 'Prime Trust Investment', email: 'contact@primetrust.gh', type: 'Corporate', shares: 98450, date: '2022-02-08', status: 'Active', initials: 'PT' },
+                { id: 'GHA-555666777-8', name: 'Kofi Owusu', email: '+233 54 321 9876', type: 'Individual', shares: 75000, date: '2023-04-18', status: 'Active', initials: 'KO' },
+                { id: 'CS789012345', name: 'Volta River Authority', email: 'shares@vra.gov.gh', type: 'Corporate', shares: 320000, date: '2017-11-30', status: 'Active', initials: 'VR' },
+                { id: 'GHA-111222333-4', name: 'Abena Serwaa', email: '+233 27 555 1234', type: 'Individual', shares: 0, date: '2024-12-15', status: 'Active', initials: 'AS' },
+                { id: 'CS111222333', name: 'Zenith Capital Partners', email: 'invest@zenithcp.com', type: 'Corporate', shares: 0, date: '2024-12-17', status: 'Active', initials: 'ZC' },
+                { id: 'GHA-444555666-7', name: 'Yaw Boateng', email: '+233 50 888 4321', type: 'Individual', shares: 0, date: '2024-12-18', status: 'Active', initials: 'YB' },
+                { id: 'GHA-222333444-5', name: 'Efua Darkwah', email: '+233 24 777 8899', type: 'Individual', shares: 45000, date: '2023-08-22', status: 'Inactive', initials: 'ED' },
+                { id: 'CS333444555', name: 'Golden Star Resources', email: 'ir@goldenstar.gh', type: 'Corporate', shares: 198500, date: '2021-02-14', status: 'Active', initials: 'GS' }
+            ];
+
+            let filteredData = [...shareholders];
+            let sortColumn = 'name';
+            let sortDirection = 'asc';
+
+            const tableBody = document.getElementById('tableBody');
+            const searchInput = document.getElementById('searchInput');
+            const typeFilter = document.getElementById('typeFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const clearFiltersBtn = document.getElementById('clearFilters');
+
+            // Render table
+            function renderTable() {
+                tableBody.innerHTML = filteredData.map(sh => `
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="avatar avatar-sm">${sh.initials}</div>
+                                <div>
+                                    <div class="font-medium">${sh.name}</div>
+                                    <div class="text-xs text-tertiary">${sh.email}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge ${sh.type === 'Corporate' ? 'badge-info' : 'badge-success'}">${sh.type}</span></td>
+                        <td class="text-secondary">${sh.id}</td>
+                        <td class="font-semibold">${Helpers.formatNumber(sh.shares)}</td>
+                        <td class="text-secondary">${new Date(sh.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</td>
+                        <td><span class="badge ${sh.status === 'Active' ? 'badge-success' : 'badge-secondary'}">${sh.status}</span></td>
+                        <td>
+                            <div class="flex gap-1">
+                                <a href="view.html?id=${sh.id}" class="btn btn-icon btn-ghost btn-sm" title="View">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </a>
+                                <a href="../shares/issue.html?shareholder=${sh.id}" class="btn btn-icon btn-ghost btn-sm" title="Issue Shares">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <path d="M12 8v8" />
+                                        <path d="M8 12h8" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                document.getElementById('paginationInfo').textContent = `Showing 1-${filteredData.length} of ${shareholders.length} shareholders`;
+            }
+
+            // Filter function
+            function applyFilters() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedType = typeFilter.value;
+                const selectedStatus = statusFilter.value;
+
+                filteredData = shareholders.filter(sh => {
+                    const matchesSearch = sh.name.toLowerCase().includes(searchTerm) ||
+                        sh.id.toLowerCase().includes(searchTerm) ||
+                        sh.email.toLowerCase().includes(searchTerm);
+                    const matchesType = !selectedType || sh.type === selectedType;
+                    const matchesStatus = !selectedStatus || sh.status === selectedStatus;
+                    return matchesSearch && matchesType && matchesStatus;
+                });
+
+                applySorting();
+                renderTable();
+            }
+
+            // Sort function
+            function applySorting() {
+                filteredData.sort((a, b) => {
+                    let valA, valB;
+                    switch (sortColumn) {
+                        case 'name': valA = a.name; valB = b.name; break;
+                        case 'type': valA = a.type; valB = b.type; break;
+                        case 'id': valA = a.id; valB = b.id; break;
+                        case 'shares': valA = a.shares; valB = b.shares; break;
+                        case 'date': valA = new Date(a.date); valB = new Date(b.date); break;
+                        default: valA = a.name; valB = b.name;
+                    }
+                    if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
+                    if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
+                    return 0;
+                });
+            }
+
+            // Event listeners
+            searchInput.addEventListener('input', applyFilters);
+            typeFilter.addEventListener('change', applyFilters);
+            statusFilter.addEventListener('change', applyFilters);
+
+            clearFiltersBtn.addEventListener('click', function () {
+                searchInput.value = '';
+                typeFilter.value = '';
+                statusFilter.value = '';
+                applyFilters();
+            });
+
+            // Sortable columns
+            document.querySelectorAll('.table th.sortable').forEach(th => {
+                th.addEventListener('click', function () {
+                    const column = this.dataset.sort;
+                    if (sortColumn === column) {
+                        sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        sortColumn = column;
+                        sortDirection = 'asc';
+                    }
+
+                    // Update visual indicators
+                    document.querySelectorAll('.table th').forEach(h => h.classList.remove('asc', 'desc'));
+                    this.classList.add(sortDirection);
+
+                    applySorting();
+                    renderTable();
+                });
+            });
+
+            // Initial render
+            renderTable();
+
+            // Theme & mobile
+            document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+                document.getElementById('sidebar').classList.add('open');
+                document.getElementById('mobileOverlay').classList.add('visible');
+            });
+            document.getElementById('mobileOverlay')?.addEventListener('click', function () {
+                document.getElementById('sidebar').classList.remove('open');
+                this.classList.remove('visible');
+            });
+        });
+
+        // Export function placeholder
+        function exportTable(format) {
+            alert('Exporting to ' + format.toUpperCase() + '...\n\nIn production, this would generate a file download.');
+        }
+    </script>
+</body>
+
+</html>

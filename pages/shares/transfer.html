@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transfer Shares - Share Register System">
+    <title>Transfer Shares - Share Register System</title>
+    <link rel="stylesheet" href="../../wwwroot/css/main.css">
+    <link rel="stylesheet" href="../../wwwroot/css/user-dropdown.css">
+    <style>
+        .transfer-panel {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition-normal);
+        }
+
+        .transfer-panel.from {
+            border-color: var(--color-error);
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.03) 0%, transparent 50%);
+        }
+
+        .transfer-panel.to {
+            border-color: var(--color-success);
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.03) 0%, transparent 50%);
+        }
+
+        .transfer-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .transfer-panel-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transfer-panel.from .transfer-panel-icon {
+            background: var(--color-error-light);
+            color: var(--color-error);
+        }
+
+        .transfer-panel.to .transfer-panel-icon {
+            background: var(--color-success-light);
+            color: var(--color-success);
+        }
+
+        .transfer-panel-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+            font-weight: 600;
+        }
+
+        .transfer-arrow-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transfer-arrow {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 24px rgba(8, 203, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .shareholder-preview {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            background: var(--color-gray-50);
+            margin-top: 16px;
+            text-align: center;
+            min-height: 120px;
+        }
+
+        .shareholder-preview.empty {
+            border: 2px dashed var(--border-light);
+            background: transparent;
+        }
+
+        .shareholder-preview .avatar {
+            width: 56px;
+            height: 56px;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .shareholder-preview.from .avatar {
+            background: var(--color-error-light);
+            color: var(--color-error);
+        }
+
+        .shareholder-preview.to .avatar {
+            background: var(--color-success-light);
+            color: var(--color-success);
+        }
+
+        .shares-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-primary);
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            margin-top: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .share-input-container {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+        }
+
+        .share-input-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .share-input-label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .share-available {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            background: var(--color-gray-100);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+        }
+
+        .share-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stepper-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-light);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .stepper-btn:hover:not(:disabled) {
+            border-color: var(--color-primary);
+            background: var(--color-primary-50);
+            color: var(--color-primary);
+        }
+
+        .stepper-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .stepper-input-wrapper {
+            position: relative;
+        }
+
+        .stepper-input-wrapper input {
+            width: 180px;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            padding: 12px 16px;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            background: var(--bg-primary);
+            transition: all var(--transition-fast);
+        }
+
+        .stepper-input-wrapper input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-100);
+        }
+
+        .stepper-input-wrapper input::-webkit-inner-spin-button,
+        .stepper-input-wrapper input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .stepper-input-wrapper input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+        }
+
+        .quick-amount-btn {
+            flex: 1;
+            padding: 10px 8px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .quick-amount-btn:hover {
+            border-color: var(--color-primary);
+            background: var(--color-primary-50);
+            color: var(--color-primary);
+        }
+
+        .quick-amount-btn.active {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .form-section-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SR</div>
+                <div>
+                    <div class="sidebar-brand">ShareReg</div>
+                    <div class="sidebar-subtitle">Banking System</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="../dashboard.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1" />
+                                <rect x="14" y="3" width="7" height="7" rx="1" />
+                                <rect x="3" y="14" width="7" height="7" rx="1" />
+                                <rect x="14" y="14" width="7" height="7" rx="1" />
+                            </svg></span><span class="nav-item-text">Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Shareholders</div>
+                    <a href="../shareholders/lookup.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg></span><span class="nav-item-text">Lookup</span></a>
+                    <a href="../shareholders/list.html" class="nav-item"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg></span><span class="nav-item-text">All Shareholders</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Share Operations</div>
+                    <a href="issue.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 8v8" />
+                                <path d="M8 12h8" />
+                            </svg></span><span class="nav-item-text">Issue Shares</span></a>
+                    <a href="transfer.html" class="nav-item active"><span class="nav-item-icon"><svg width="20"
+                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+                                <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                            </svg></span><span class="nav-item-text">Transfer Shares</span></a>
+                    <a href="dividends.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg></span><span class="nav-item-text">Dividends</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Support</div>
+                    <a href="../help.html" class="nav-item"><span class="nav-item-icon"><svg width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg></span><span class="nav-item-text">Help & Support</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar">JD</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">John Doe</div>
+                        <div class="sidebar-user-role">Teller</div>
+                    </div>
+                    <svg class="sidebar-user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name">John Doe</div>
+                            <div class="user-dropdown-email">john.doe@communitybank.gh</div>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="../settings.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>My Profile</a>
+                            <a href="../help.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                                </svg>Help</a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="../teller-login.html" class="user-dropdown-item logout"><svg viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" y1="12" x2="9" y2="12" />
+                                </svg>Log Out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon btn-ghost" id="mobileMenuBtn"><svg width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg></button>
+                    <nav class="header-breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a>
+                        <span class="header-breadcrumb-separator">/</span>
+                        <span>Transfer Shares</span>
+                    </nav>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle"><svg width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                        </svg></button>
+                </div>
+            </header>
+
+            <div class="dashboard-content page-transition-enter">
+                <div class="content-header">
+                    <div>
+                        <h2 class="content-title">Transfer Shares</h2>
+                        <p class="content-subtitle">Move shares between shareholders</p>
+                    </div>
+                </div>
+
+                <form id="transferForm">
+                    <!-- Transfer Panels -->
+                    <div class="grid gap-6 mb-6" style="grid-template-columns: 1fr auto 1fr;">
+                        <!-- From Panel -->
+                        <div class="transfer-panel from">
+                            <div class="transfer-panel-header">
+                                <div class="transfer-panel-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M17 11l-5-5-5 5" />
+                                        <path d="M12 6v12" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="transfer-panel-title">Transfer From</div>
+                                    <div class="text-sm text-secondary">Source shareholder</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-0" style="overflow: visible;">
+                                <select id="fromShareholder" name="fromShareholder" class="form-input form-select"
+                                    data-searchable-dropdown required>
+                                    <option value="">Search or select shareholder...</option>
+                                    <option value="1">Acme Corporation Ltd</option>
+                                    <option value="2">Kwame Asante</option>
+                                    <option value="3">Ghana Holdings PLC</option>
+                                    <option value="4">Ama Mensah</option>
+                                    <option value="5">Kofi Owusu</option>
+                                    <option value="6">Volta River Authority</option>
+                                </select>
+                            </div>
+
+                            <div class="shareholder-preview from empty" id="fromPreview">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" style="opacity: 0.3;">
+                                    <circle cx="12" cy="7" r="4" />
+                                    <path d="M5.5 21a8.38 8.38 0 0113 0" />
+                                </svg>
+                                <div class="text-sm text-tertiary mt-2">Select source shareholder</div>
+                            </div>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="transfer-arrow-container">
+                            <div class="transfer-arrow">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- To Panel -->
+                        <div class="transfer-panel to">
+                            <div class="transfer-panel-header">
+                                <div class="transfer-panel-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M7 13l5 5 5-5" />
+                                        <path d="M12 18V6" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="transfer-panel-title">Transfer To</div>
+                                    <div class="text-sm text-secondary">Destination shareholder</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-0" style="overflow: visible;">
+                                <select id="toShareholder" name="toShareholder" class="form-input form-select"
+                                    data-searchable-dropdown required>
+                                    <option value="">Search or select shareholder...</option>
+                                    <option value="1">Acme Corporation Ltd</option>
+                                    <option value="2">Kwame Asante</option>
+                                    <option value="3">Ghana Holdings PLC</option>
+                                    <option value="4">Ama Mensah</option>
+                                    <option value="5">Kofi Owusu</option>
+                                    <option value="6">Volta River Authority</option>
+                                </select>
+                            </div>
+
+                            <div class="shareholder-preview to empty" id="toPreview">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" style="opacity: 0.3;">
+                                    <circle cx="12" cy="7" r="4" />
+                                    <path d="M5.5 21a8.38 8.38 0 0113 0" />
+                                </svg>
+                                <div class="text-sm text-tertiary mt-2">Select destination shareholder</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Validation Error -->
+                    <div id="sameShareholderError" class="alert alert-error mb-6 hidden">
+                        <div class="alert-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="15" y1="9" x2="9" y2="15" />
+                                <line x1="9" y1="9" x2="15" y2="15" />
+                            </svg>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-message">Cannot transfer to the same shareholder. Please select different
+                                source and destination.</div>
+                        </div>
+                    </div>
+
+                    <!-- Amount & Details -->
+                    <div class="grid gap-6" style="grid-template-columns: 1fr 1fr;">
+                        <!-- Amount Card - Stepper Input -->
+                        <div class="share-input-container">
+                            <div class="share-input-header">
+                                <span class="share-input-label">Number of Shares to Transfer</span>
+                                <span class="share-available" id="availableHelper">Select source first</span>
+                            </div>
+
+                            <div class="share-stepper">
+                                <button type="button" class="stepper-btn" id="decrementBtn" disabled>−</button>
+                                <div class="stepper-input-wrapper">
+                                    <input type="number" id="numberOfShares" name="numberOfShares" min="1" value="0"
+                                        required>
+                                </div>
+                                <button type="button" class="stepper-btn" id="incrementBtn" disabled>+</button>
+                            </div>
+
+                            <div class="quick-amounts" id="quickAmounts">
+                                <button type="button" class="quick-amount-btn" data-percent="10">10%</button>
+                                <button type="button" class="quick-amount-btn" data-percent="25">25%</button>
+                                <button type="button" class="quick-amount-btn" data-percent="50">50%</button>
+                                <button type="button" class="quick-amount-btn" data-percent="75">75%</button>
+                                <button type="button" class="quick-amount-btn" data-percent="100">All</button>
+                            </div>
+                        </div>
+
+                        <!-- Details Card -->
+                        <div class="form-section-card">
+                            <h4 class="font-semibold mb-4">Transfer Details</h4>
+                            <div class="form-group">
+                                <label class="form-label required" for="transferDate">Transfer Date</label>
+                                <input type="date" id="transferDate" name="transferDate" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="reason">Reason for Transfer</label>
+                                <select id="reason" name="reason" class="form-input">
+                                    <option value="">Select reason...</option>
+                                    <option value="sale">Sale/Purchase</option>
+                                    <option value="gift">Gift</option>
+                                    <option value="inheritance">Inheritance</option>
+                                    <option value="corporate">Corporate Restructuring</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="notes">Notes</label>
+                                <textarea id="notes" name="notes" class="form-input form-textarea" rows="2"
+                                    placeholder="Optional notes..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary & Actions -->
+                    <div class="card mt-6" style="background: var(--color-gray-50);">
+                        <div class="card-body">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-6">
+                                    <div>
+                                        <div class="text-xs text-tertiary">From</div>
+                                        <div class="font-medium" id="summaryFrom">-</div>
+                                    </div>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" class="text-tertiary">
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                        <polyline points="12 5 19 12 12 19" />
+                                    </svg>
+                                    <div>
+                                        <div class="text-xs text-tertiary">To</div>
+                                        <div class="font-medium" id="summaryTo">-</div>
+                                    </div>
+                                    <div class="divider-vertical" style="height: 40px;"></div>
+                                    <div>
+                                        <div class="text-xs text-tertiary">Shares</div>
+                                        <div class="text-xl font-bold text-brand" id="summaryShares">0</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <button type="button" class="btn btn-ghost"
+                                        onclick="window.history.back()">Cancel</button>
+                                    <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                        Complete Transfer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../wwwroot/js/utils/helpers.js"></script>
+    <script src="../../wwwroot/js/components/modal.js"></script>
+    <script src="../../wwwroot/js/components/searchable-dropdown.js"></script>
+    <script src="../../wwwroot/js/components/user-dropdown.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const fromSelect = document.getElementById('fromShareholder');
+            const toSelect = document.getElementById('toShareholder');
+            const sharesInput = document.getElementById('numberOfShares');
+            const incrementBtn = document.getElementById('incrementBtn');
+            const decrementBtn = document.getElementById('decrementBtn');
+            const form = document.getElementById('transferForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const sameError = document.getElementById('sameShareholderError');
+            let maxShares = 0;
+
+            // Set today's date
+            document.getElementById('transferDate').valueAsDate = new Date();
+
+            // Mock data
+            const shareholders = {
+                '1': { name: 'Acme Corporation Ltd', shares: 245000, initials: 'AC', type: 'Corporate' },
+                '2': { name: 'Kwame Asante', shares: 182500, initials: 'KA', type: 'Individual' },
+                '3': { name: 'Ghana Holdings PLC', shares: 156800, initials: 'GH', type: 'Corporate' },
+                '4': { name: 'Ama Mensah', shares: 124200, initials: 'AM', type: 'Individual' },
+                '5': { name: 'Kofi Owusu', shares: 75000, initials: 'KO', type: 'Individual' },
+                '6': { name: 'Volta River Authority', shares: 320000, initials: 'VR', type: 'Corporate' }
+            };
+
+            fromSelect.addEventListener('change', function () {
+                updatePreview('from', this.value);
+                validateSelection();
+                updateSummary();
+            });
+
+            toSelect.addEventListener('change', function () {
+                updatePreview('to', this.value);
+                validateSelection();
+                updateSummary();
+            });
+
+            function updatePreview(type, value) {
+                const preview = document.getElementById(`${type}Preview`);
+
+                if (value && shareholders[value]) {
+                    const sh = shareholders[value];
+                    preview.classList.remove('empty');
+                    preview.innerHTML = `
+                        <div class="avatar">${sh.initials}</div>
+                        <div class="font-semibold">${sh.name}</div>
+                        <div class="text-xs text-tertiary">${sh.type}</div>
+                        <div class="shares-badge">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                            <span class="font-semibold">${Helpers.formatNumber(sh.shares)}</span>
+                            <span class="text-tertiary">shares</span>
+                        </div>
+                    `;
+
+                    if (type === 'from') {
+                        maxShares = sh.shares;
+                        sharesInput.max = maxShares;
+                        incrementBtn.disabled = false;
+                        decrementBtn.disabled = true;
+                        document.getElementById('availableHelper').textContent = `Available: ${Helpers.formatNumber(maxShares)}`;
+                    }
+                } else {
+                    preview.classList.add('empty');
+                    preview.innerHTML = `
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity: 0.3;">
+                            <circle cx="12" cy="7" r="4" />
+                            <path d="M5.5 21a8.38 8.38 0 0113 0" />
+                        </svg>
+                        <div class="text-sm text-tertiary mt-2">Select ${type === 'from' ? 'source' : 'destination'} shareholder</div>
+                    `;
+
+                    if (type === 'from') {
+                        maxShares = 0;
+                        incrementBtn.disabled = true;
+                        decrementBtn.disabled = true;
+                        document.getElementById('availableHelper').textContent = 'Select source first';
+                    }
+                }
+            }
+
+            function validateSelection() {
+                const isSame = fromSelect.value && toSelect.value && fromSelect.value === toSelect.value;
+                sameError.classList.toggle('hidden', !isSame);
+                submitBtn.disabled = isSame || !fromSelect.value || !toSelect.value || !sharesInput.value || sharesInput.value <= 0;
+            }
+
+            // Sync all inputs
+            function syncShareValue(value) {
+                value = Math.max(0, Math.min(value, maxShares));
+                sharesInput.value = value;
+                decrementBtn.disabled = value <= 0;
+                incrementBtn.disabled = value >= maxShares;
+                updateQuickAmountButtons(value);
+                validateSelection();
+                updateSummary();
+            }
+
+            function updateQuickAmountButtons(value) {
+                document.querySelectorAll('.quick-amount-btn').forEach(btn => {
+                    const percent = parseInt(btn.dataset.percent);
+                    const targetValue = Math.floor(maxShares * percent / 100);
+                    btn.classList.toggle('active', value === targetValue && maxShares > 0);
+                });
+            }
+
+            sharesInput.addEventListener('input', function () {
+                syncShareValue(parseInt(this.value) || 0);
+            });
+
+
+
+            incrementBtn.addEventListener('click', function () {
+                const step = getSmartStep();
+                syncShareValue((parseInt(sharesInput.value) || 0) + step);
+            });
+
+            decrementBtn.addEventListener('click', function () {
+                const step = getSmartStep();
+                syncShareValue((parseInt(sharesInput.value) || 0) - step);
+            });
+
+            function getSmartStep() {
+                if (maxShares >= 100000) return 1000;
+                if (maxShares >= 10000) return 100;
+                if (maxShares >= 1000) return 10;
+                return 1;
+            }
+
+            document.querySelectorAll('.quick-amount-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    if (maxShares <= 0) return;
+                    const percent = parseInt(this.dataset.percent);
+                    const value = Math.floor(maxShares * percent / 100);
+                    syncShareValue(value);
+                });
+            });
+
+            function updateSummary() {
+                document.getElementById('summaryFrom').textContent = fromSelect.value ? shareholders[fromSelect.value]?.name || '-' : '-';
+                document.getElementById('summaryTo').textContent = toSelect.value ? shareholders[toSelect.value]?.name || '-' : '-';
+                document.getElementById('summaryShares').textContent = Helpers.formatNumber(sharesInput.value || 0);
+            }
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                submitBtn.innerHTML = '<span class="spinner spinner-sm"></span> Processing...';
+                submitBtn.disabled = true;
+
+                await new Promise(r => setTimeout(r, 1500));
+
+                const modal = new Modal();
+                modal.open({
+                    title: 'Transfer Complete',
+                    content: `
+                        <div class="text-center">
+                            <div class="stat-card-icon" style="width: 64px; height: 64px; margin: 0 auto 16px; background: var(--color-success-light); color: var(--color-success);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <h3 class="font-semibold mb-2">Transfer Successful!</h3>
+                            <p class="text-secondary">${Helpers.formatNumber(sharesInput.value)} shares have been transferred.</p>
+                            <div class="flex justify-center gap-2 mt-3 text-sm">
+                                <span class="text-tertiary">From:</span><span class="font-medium">${shareholders[fromSelect.value]?.name}</span>
+                                <span class="text-tertiary">→</span>
+                                <span class="text-tertiary">To:</span><span class="font-medium">${shareholders[toSelect.value]?.name}</span>
+                            </div>
+                            <p class="text-sm text-tertiary mt-4">Reference: <strong>TRF-2024-00089</strong></p>
+                        </div>
+                    `,
+                    footer: `
+                        <button class="btn btn-secondary" onclick="window.location.reload()">New Transfer</button>
+                        <a href="../dashboard.html" class="btn btn-primary">Dashboard</a>
+                    `
+                });
+            });
+
+            // Theme & mobile
+            document.getElementById('themeToggle')?.addEventListener('click', () => Helpers.theme.toggle());
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+                document.getElementById('sidebar').classList.add('open');
+                document.getElementById('mobileOverlay').classList.add('visible');
+            });
+            document.getElementById('mobileOverlay')?.addEventListener('click', function () {
+                document.getElementById('sidebar').classList.remove('open');
+                this.classList.remove('visible');
+            });
+        });
+    </script>
+</body>
+
+</html>
